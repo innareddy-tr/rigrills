@@ -75,7 +75,7 @@ const Navbar = ({
     ${isDark
       ? 'bg-gray-900/40 border-gray-800 backdrop-blur-sm'
       : scrolled
-        ? 'bg-white/70 border-gray-200 backdrop-blur-md shadow-sm'
+        ? 'bg-white/80 border-gray-200 backdrop-blur-md shadow-sm'
         : 'bg-gray-50/80 border-gray-200 backdrop-blur-'
     }
   `
@@ -160,6 +160,32 @@ const Navbar = ({
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false)
   const toggleMobileMenu = () => setMobileMenuOpen(!isMobileMenuOpen)
 
+  // Ref for dropdown container to detect outside clicks
+  const dropdownRef = useRef(null)
+
+  // Close dropdowns when pathname changes (navigation)
+  useEffect(() => {
+    setOpenDropdown(null)
+    setMobileMenuOpen(false)
+  }, [pathname])
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenDropdown(null)
+      }
+    }
+
+    if (openDropdown !== null) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [openDropdown])
+
   const handleDropdownClick = (index) => {
     // Toggle the dropdown visibility for the clicked menu item
     setOpenDropdown(openDropdown === index ? null : index);
@@ -171,6 +197,7 @@ const Navbar = ({
     } else {
       // Use Next.js router to navigate
       router.push(href);
+      setOpenDropdown(null) // Close dropdown when navigating
     }
   };
 
@@ -224,58 +251,61 @@ const Navbar = ({
         <div className={`flex items-center justify-between transition-all duration-300`}>
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="h-8 w-8" />
+            <div className="h-4 md:h-8 w-4 md:w-8" />
             <Image
               src='/logo_c.png'
               alt='RIG'
               height={400} // restrict height to navbar height
               width={400}  // optional, Next.js will auto-scale if you omit
-              className="h-12 w-auto" // h-10 = 2.5rem ~ 40px
+              className="h-12 md:h-14 w-auto" // h-10 = 2.5rem ~ 40px
               fetchPriority="high" // optional: preloads logo for better LCP
             />
           </Link>
 
           <nav ref={navRef} className="hidden md:flex items-center gap-8 relative">
-            {links.map((l, i) => (
-              <div key={l.href} className="relative group">
-                <button
-                  onClick={() => handleNavigation(l.href, l.children, i)}
-                  className={`${linkBase} ${l.active ? active : ""} flex items-center gap-1`}
-                >
-                  {l.label}
-                  {l.children && (
-                    <svg className="h-3 w-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                      <path
-                        fillRule="evenodd"
-                        d="M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.062a.75.75 0 111.08 1.04l-4.25 4.65a.75.75 0 01-1.08 0l-4.25-4.65a.75.75 0 01.02-1.06z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  )}
-                </button>
-
-                {l.children && (
-                  <div
-                    className={`absolute left-0 top-full mt-2 min-w-[220px] max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 transition-all duration-300 z-50 ${openDropdown === i ? "opacity-100 visible" : "invisible"
-                      }`}
+            <div ref={dropdownRef} className="flex items-center gap-8">
+              {links.map((l, i) => (
+                <div key={l.href} className="relative group">
+                  <button
+                    onClick={() => handleNavigation(l.href, l.children, i)}
+                    className={`${linkBase} ${l.active ? active : ""} flex items-center gap-1`}
                   >
-                    {l.children.map((child, j) => (
-                      <Link
-                        key={j}
-                        href={child.href}
-                        className={`group block px-4 py-2 text-gray-700 hover:text-teal-600 hover:bg-teal-50 text-sm ${j === l.children.length - 1 ? "font-medium text-teal-600" : ""
-                          }`}
-                      >
-                        {child.label}
-                        {j === l.children.length - 1 && (
-                          <FaArrowRight className="w-3 h-3 inline-block ml-2 transition-all duration-200 group-hover:translate-x-1" />
-                        )}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                    {l.label}
+                    {l.children && (
+                      <svg className="h-3 w-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                          fillRule="evenodd"
+                          d="M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.062a.75.75 0 111.08 1.04l-4.25 4.65a.75.75 0 01-1.08 0l-4.25-4.65a.75.75 0 01.02-1.06z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    )}
+                  </button>
+
+                  {l.children && (
+                    <div
+                      className={`absolute left-0 top-full mt-2 min-w-[220px] max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 transition-all duration-300 z-50 ${openDropdown === i ? "opacity-100 visible" : "invisible"
+                        }`}
+                    >
+                      {l.children.map((child, j) => (
+                        <Link
+                          key={j}
+                          href={child.href}
+                          onClick={() => setOpenDropdown(null)}
+                          className={`group block px-4 py-2 text-gray-700 hover:text-teal-600 hover:bg-teal-50 text-sm ${j === l.children.length - 1 ? "font-medium text-teal-600" : ""
+                            }`}
+                        >
+                          {child.label}
+                          {j === l.children.length - 1 && (
+                            <FaArrowRight className="w-3 h-3 inline-block ml-2 transition-all duration-200 group-hover:translate-x-1" />
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
 
             <span
               aria-hidden="true"

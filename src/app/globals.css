@@ -162,3 +162,38 @@ button {
     display: initial;
   }
 }
+
+/* Generic Metallic Shine Animation - Reusable for any div */
+.metallic-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.metallic-shine-overlay {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 70%
+  );
+  transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  animation: metallicShine 3s linear infinite;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@keyframes metallicShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}

@@ -1,5 +1,6 @@
 import React from "react";
 import { FiEye, FiShield, FiStar } from "react-icons/fi";
+import Image from "next/image";
 
 const WhyChooseUs = () => {
   return (
@@ -19,7 +20,7 @@ const WhyChooseUs = () => {
           </p>
         </div>
 
-        {/* Others vs Us - Focus on Invisible Grills */}
+        {/* Others vs RIG - Focus on Invisible Grills */}
         <div className="mt-16 flex flex-col lg:flex-row items-center justify-center gap-6">
 
           {/* Others */}
@@ -27,7 +28,7 @@ const WhyChooseUs = () => {
             <h3 className="text-xl font-semibold text-gray-900 text-center">
               Others
             </h3>
-            <p className="text-center text-xs text-gray-500 mt-1">
+            <p className="text-center text-[10px] text-gray-500 mt-1">
               Conventional providers
             </p>
 
@@ -49,21 +50,32 @@ const WhyChooseUs = () => {
             <div className="absolute w-px h-24 bg-gradient-to-b from-teal-200 via-teal-400 to-teal-200 hidden lg:block"></div>
           </div>
 
-          {/* Us */}
-          <div className="flex-1 w-full max-w-md rounded-2xl bg-gradient-to-br from-teal-800 to-teal-500 text-white p-8 shadow-xl hover:shadow-2xl transition-all transform lg:-translate-y-2">
-            <h3 className="text-xl font-semibold text-center">
-              Us
-            </h3>
-            <p className="text-center text-xs text-teal-100 mt-1">
-              Experts in invisible grills, windows, nets & more
-            </p>
+          {/* RIG */}
+          <div className="flex-1 w-full max-w-md rounded-2xl bg-gradient-to-br from-teal-800 to-teal-500 text-white px-8 py-6 shadow-xl hover:shadow-2xl transition-all transform lg:-translate-y-2 metallic-shine relative">
+            {/* Metallic shine overlay */}
+            <div className="metallic-shine-overlay"></div>
+            <div className="flex flex-col items-center justify-center relative z-10">
+              <div className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center">
+                <Image
+                  src="/logo_c.png"
+                  alt="Reddy Anti Bird Solutions"
+                  width={200}
+                  height={200}
+                  className="h-16 w-auto object-contain"
+                  priority
+                />
+              </div>
+              <p className="text-center text-[10px] text-teal-100 mt-1">
+                Experts in invisible grills, windows, nets, hangers & sports nets
+              </p>
+            </div>
 
-            <ul className="mt-6 space-y-3 text-sm list-disc list-inside">
+            <ul className="mt-6 space-y-3 text-sm list-disc list-inside relative z-10">
               <li>Clean, minimal designs that preserve views</li>
               <li>Engineered materials with precise spacing</li>
               <li>Professional installation and finish</li>
               <li>Low maintenance, long-term reliability</li>
-              <li>Complete range: grills, windows, nets, hangers & sports nets</li>
+              <li>Complete range: invisible grills, windows, nets, hangers & sports nets</li>
             </ul>
           </div>
         </div>

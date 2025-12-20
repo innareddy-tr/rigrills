@@ -24,7 +24,7 @@ const AboutUs = () => {
           <div className="relative w-full group p-[1rem] ">
             {/* Main base image */}
             <Image
-              src="/images/aboutpage/whoarewe.png"
+              src="/images/aboutpage/s1.png"
               alt="Invisible Grill Main"
               width={500}
               height={300}

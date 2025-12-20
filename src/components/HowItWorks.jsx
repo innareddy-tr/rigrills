@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { ReactFlow, Background, useNodesState, useEdgesState, Handle, Position, useReactFlow, ReactFlowProvider } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { PhoneCall, FileText, Settings, ShieldCheck } from 'lucide-react';
+import { PhoneCall, FileText, Settings, ShieldCheck, Receipt } from 'lucide-react';
 
 // Custom Node Component
 const CustomNode = ({ data }) => {
@@ -23,7 +23,7 @@ const CustomNode = ({ data }) => {
       </div>
 
       <h3 className="font-extrabold text-2xl text-gray-900 mb-3 tracking-tight">{data.title}</h3>
-      <p className="text-base text-gray-600 leading-relaxed font-medium">{data.description}</p>
+      <p className="text-[20px] text-wrap text-gray-600 leading-relaxed font-medium">{data.description}</p>
 
       <div className="absolute -top-6 -right-6 w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg border-4 border-white transform rotate-12 group-hover:rotate-0 transition-transform duration-300">
         {data.id}
@@ -67,6 +67,14 @@ const initialEdges = [
     type: 'step',               // ⬅️ rectangular connector
     animated: true,
     style: { stroke: '#4f46e5', strokeWidth: 3 },
+  },
+  {
+    id: 'e4-5',
+    source: '4',
+    target: '5',
+    type: 'step',               // ⬅️ rectangular connector
+    animated: true,
+    style: { stroke: '#10b981', strokeWidth: 3 },
   },
 ];
 
@@ -156,6 +164,21 @@ const FlowContent = () => {
           color: 'bg-emerald-50 text-emerald-600',
           borderColor: 'border-emerald-100',
           targetHandle: Position.Left, // 4. Receive from left
+          sourceHandle: Position.Bottom, // 4. Send from bottom
+        },
+      },
+      {
+        id: '5',
+        type: 'custom',
+        position: { x: isMobile ? 0 : leftX, y: verticalGap * 4 },
+        data: {
+          id: 5,
+          title: 'Payment & Warranty',
+          description: 'Complete payment and receive your invoice along with warranty card for peace of mind.',
+          icon: Receipt,
+          color: 'bg-purple-50 text-purple-600',
+          borderColor: 'border-purple-100',
+          targetHandle: Position.Right, // 5. Receive from right
         },
       },
     ];
@@ -170,7 +193,7 @@ const FlowContent = () => {
   }, [windowWidth, setNodes, fitView]);
 
   return (
-    <div className="h-[900px] w-full max-w-5xl mx-auto overflow-hidden  relative">
+    <div className="h-[1200px] w-full max-w-5xl mx-auto overflow-hidden  relative">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -203,7 +226,7 @@ const HowItWorks = () => {
           How It Works
         </h2>
         <p className="text-lg text-gray-600">
-          Our Simple 4-Step Installation Process
+          Our Simple 5-Step Installation Process
         </p>
       </div>
 
