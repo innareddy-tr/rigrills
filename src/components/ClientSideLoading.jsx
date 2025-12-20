@@ -117,7 +117,7 @@ export default function ClientSideLoading() {
       {/* LOGO */}
       <div
   ref={logoRef}
-  className="relative z-[99] max-h-24 bg-white rounded-md flex items-center justify-center logo-metal"
+  className="relative z-[99] max-h-20 px-2 bg-white rounded-md flex items-center justify-center logo-metal"
 >
   {/* SHINE BACKGROUND */}
   <div className="logo-metal-bg" />
@@ -126,8 +126,8 @@ export default function ClientSideLoading() {
   <Image
     src="/logo_c.png"
     alt="Invisible Grills Logo"
-    width={120}
-    height={120}
+    width={150}
+    height={150}
     className="relative z-10 w-24 h-24 md:w-32 md:h-32 object-contain"
     priority
   />
