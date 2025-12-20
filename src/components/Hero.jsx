@@ -103,7 +103,7 @@ const Hero = () => {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/premium_apartment.png"
+          src="https://images.reddyantibirdsolutions.com/images/premium_apartment.png"
           alt="Premium Invisible Grills"
           fill
           fetchPriority="high"
