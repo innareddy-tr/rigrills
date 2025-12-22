@@ -55,13 +55,13 @@ const WhyChooseUs = () => {
             {/* Metallic shine overlay */}
             <div className="metallic-shine-overlay"></div>
             <div className="flex flex-col items-center justify-center relative z-10">
-              <div className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center">
+              <div className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center p-2">
                 <Image
                   src="/logo_c.png"
                   alt="Reddy Anti Bird Solutions"
                   width={200}
                   height={200}
-                  className="h-16 w-auto object-contain"
+                  className="h-12 w-auto object-contain"
                   priority
                 />
               </div>

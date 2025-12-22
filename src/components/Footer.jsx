@@ -8,13 +8,13 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <Link href="/" className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center w-fit">
+            <Link href="/" className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center w-fit p-1">
                 <Image
                   src="/logo_c.png"
                   alt="Reddy Anti Bird Solutions"
                   width={120}
                   height={120}
-                  className="h-16 w-auto object-contain"
+                  className="h-12 w-auto object-contain"
                   priority
                 />
 
