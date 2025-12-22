@@ -8,11 +8,11 @@ const AboutUs = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:items-center">
           <div>
-            <h2 className="text-3xl text-teal-700 sm:text-4xl font-semibold tracking-tight">About RIGrills</h2>
+            <h2 className="text-3xl text-teal-700 sm:text-4xl font-semibold tracking-tight">About Us</h2>
             <span className="mt-2 text-base leading-relaxed text-gray-700">
-              At <span className="font-semibold text-teal-700">Reddy Invisible Grills</span>, we make homes
+              At <span className="font-semibold text-teal-700">Reddy Anti Bird Solutions</span>, we make homes
               <span className="font-semibold text-teal-700"> safer</span> and
-              <span className="font-semibold text-teal-700"> smarter</span> with durable invisible grills, bird nets, and aluminum sliding windows. With years of experience, we deliver
+              <span className="font-semibold text-teal-700"> smarter</span> with durable invisible grills, bird nets, hangers & sports nets, and aluminum sliding windows. With years of experience, we deliver
               <span className="font-semibold text-teal-700"> trusted installations</span> that protect families and enhance modern living.
             </span>
 

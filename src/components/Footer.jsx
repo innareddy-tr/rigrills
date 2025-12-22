@@ -39,7 +39,7 @@ const Footer = () => {
 
           <div>
             <h5 className="text-sm font-semibold text-teal-300">Get in touch</h5>
-            <p className="mt-3 text-sm text-gray-400">reddyinvisiblegrills@gmail.com </p>
+            <p className="mt-3 text-sm text-gray-400">reddyantibirdsolutions@gmai.com </p>
             <p className="text-sm text-gray-400">+91 9676282296</p>
           </div>
         </div>

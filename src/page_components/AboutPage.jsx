@@ -38,7 +38,7 @@ const AboutPage = () => {
                     We are a collective of engineers, designers, and safety experts dedicated to transforming how safety is integrated into modern homes.
                   </p>
                   <p className="mt-4 text-base leading-7 text-gray-600">
-                    Traditional grills often compromise the beauty of a space. At RIG, we believe safety shouldn't come at the cost of aesthetics. Our invisible grills are designed to be strong yet unobtrusive, ensuring your loved ones are protected while your view remains boundless.
+                    Traditional grills often compromise the beauty of a space. At Reddy Anti Bird Solutions, we believe safety shouldn't come at the cost of aesthetics. Our invisible grills are designed to be strong yet unobtrusive, ensuring your loved ones are protected while your view remains boundless.
                   </p>
 
                   <div className="mt-8 flex gap-4">
@@ -155,14 +155,14 @@ bg-gradient-to-b from-white to-teal-50
                     Born from a background in architecture and structural safety, we noticed a gap in the market: homeowners were forced to choose between safety (bulky iron grills) and aesthetics (open balconies).
                   </p>
                   <p className="mt-4 text-gray-600 leading-relaxed">
-                    We set out to bridge this gap. RIG was founded with a singular purpose—to provide a safety solution that disappears. Over the years, we have refined our materials, perfected our anchoring systems, and streamlined our installation process to deliver a product that is as durable as it is beautiful.
+                    We set out to bridge this gap. Reddy Anti Bird Solutions was founded with a singular purpose—to provide a safety solution that disappears. Over the years, we have refined our materials, perfected our anchoring systems, and streamlined our installation process to deliver a product that is as durable as it is beautiful.
                   </p>
                 </div>
                 <div className="lg:text-right">
                   <p className="text-xl font-medium text-teal-600 italic">
-                    "We didn't just want to build grills; we wanted to give people their views back."
+                    &quot;We didn&apos;t just want to build grills; we wanted to give people their views back.&quot;
                   </p>
-                  <p className="mt-2 text-teal-400 font-semibold">— Founder, RIG</p>
+                  <p className="mt-2 text-teal-400 font-semibold">— Founder, Reddy Anti Bird Solutions</p>
                 </div>
               </div>
 
@@ -170,7 +170,7 @@ bg-gradient-to-b from-white to-teal-50
                 {/* Origins */}
                 <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] shadow-lg border border-white/10">
                   <Image
-                    src="/images/aboutpage/s1.png"
+                    src="https://images.reddyantibirdsolutions.com/images/aboutpage/s1.png"
                     alt="Our Story - Origins"
                     fill
                     className="object-cover transition-transform duration-700"

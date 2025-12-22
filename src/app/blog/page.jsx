@@ -1,7 +1,7 @@
 import BlogPage from "@/page_components/BlogPage";
 
 export const metadata = {
-  title: "Our Blogs - Invisible Grills",
+  title: "Our Blogs - Reddy Anti Bird Solutions",
   description: "Explore expert insights, installation guides, maintenance tips, and real experiences about Invisible Grills.",
 };
 

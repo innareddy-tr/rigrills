@@ -14,7 +14,7 @@ const Navbar = ({
   variant = "light",
   showUtilityBar = true,
   phone = "+91 9676282296",
-  email = "reddyinvisiblegrills@gmail.com ",
+  email = "reddyantibirdsolutions@gmai.com ",
   socials = [
     { label: "Instagram", href: "https://www.instagram.com/invisiblegrills/" },
     { label: "Facebook", href: "https://www.facebook.com/invisiblegrills" },
