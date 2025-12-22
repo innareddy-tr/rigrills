@@ -28,8 +28,9 @@ export async function POST(req) {
 }
     // If OTP is provided, verify it
     if (otp) {
+      const incomingOtp = String(otp).trim();
       const record = otpStore[username];
-      if (!record || record.otp !== otp || record.expiresAt < Date.now()) {
+      if (!record || record.otp !== incomingOtp || record.expiresAt < Date.now()) {
         return NextResponse.json({ error: "Invalid or expired OTP" }, { status: 401 });
       }
 
@@ -63,7 +64,7 @@ export async function POST(req) {
     // Generate OTP
     const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
     otpStore[username] = {
-      otp: generatedOtp,
+      otp: String(generatedOtp),
       expiresAt: Date.now() + 5 * 60 * 1000, // 5 minutes
     };
 
