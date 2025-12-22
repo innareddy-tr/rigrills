@@ -101,10 +101,10 @@ const ContactInfo = () => {
                 <span className="font-medium">Email:</span>
                 <a
                   className="text-teal-700 hover:text-teal-800"
-                  href="mailto:reddyinvisiblegrills@gmail.com"
-                  aria-label="Send an email to reddyinvisiblegrills@gmail.com"
+                  href="mailto:reddyantibirdsolutions@gmai.com"
+                  aria-label="Send an email to reddyantibirdsolutions@gmai.com"
                 >
-                  reddyinvisiblegrills@gmail.com
+                  reddyantibirdsolutions@gmai.com
                 </a>
               </p>
               {/* Office */}
@@ -223,7 +223,7 @@ const ContactPage = () => {
               href: "https://wa.me/919676282296",
             }}
             mediaNote="Team or showroom image placeholder"
-            mediaSrc="/images/contact/hero.png"
+            mediaSrc="https://images.reddyantibirdsolutions.com/images/contact/hero.png"
           />
         </GsapReveal>
 
