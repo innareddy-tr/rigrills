@@ -251,12 +251,12 @@ const Navbar = ({
         <div className={`flex items-center justify-between transition-all duration-300`}>
           {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2">
-            <div className="h-4 md:h-8 w-4 md:w-8" />
+            <div className="h-4 md:h-8 w-4 md:w-8 p-1" />
             <Image
               src='/logo_c.png'
               alt='RIG'
-              height={400} // restrict height to navbar height
-              width={400}  // optional, Next.js will auto-scale if you omit
+              height={600} // restrict height to navbar height
+              width={600}  // optional, Next.js will auto-scale if you omit
               className="h-12 md:h-14 w-auto" // h-10 = 2.5rem ~ 40px
               fetchPriority="high" // optional: preloads logo for better LCP
             />
