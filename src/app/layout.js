@@ -17,13 +17,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Invisible Grills | Safety with Uncompromised Views",
+  title: "Professional Anti Bird & Balcony Safety Solutions | Reddy Anti Bird Solutions",
   description:
-    "Premium invisible grills for balconies, windows, and facades—engineered for safety, durability, and elegant aesthetics.",
+    "Expert anti-bird nets, balcony safety nets, invisible grills, and ceiling cloth hangers for homes and buildings. Safe, hygienic, and modern balcony solutions for apartments, villas, and commercial spaces. UV-protected, weather-resistant materials with professional installation.",
+  keywords: [
+    "anti bird nets",
+    "balcony safety nets",
+    "invisible grills",
+    "ceiling cloth hangers",
+    "bird control solutions",
+    "pigeon nets",
+    "balcony protection",
+    "child safety nets",
+    "apartment safety solutions",
+    "commercial bird netting"
+  ],
+  authors: [{ name: "Reddy Anti Bird Solutions" }],
+  openGraph: {
+    title: "Professional Anti Bird & Balcony Safety Solutions",
+    description: "Safe, hygienic, and modern balcony solutions for apartments, villas, and commercial spaces.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Reddy Anti Bird Solutions",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Professional Anti Bird & Balcony Safety Solutions",
+    description: "Safe, hygienic, and modern balcony solutions for homes and buildings.",
+  },
   icons: {
     icon: "../../public/logo_c.png",
     shortcut: "../../public/logo_c.png",
     apple: "../../public/logo_c.png",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 

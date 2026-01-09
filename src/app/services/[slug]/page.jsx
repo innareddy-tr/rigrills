@@ -19,11 +19,45 @@ export async function generateMetadata({ params }) {
   }
 
   const { seo } = service;
+  const baseUrl = 'https://www.reddyantibirdsolutions.com'; // Replace with your actual domain
 
   return {
     title: seo?.title || service.title,
     description: seo?.description || service.shortDescription,
-    keywords: seo?.keywords ? (Array.isArray(seo.keywords) ? seo.keywords.join(', ') : seo.keywords) : undefined,
+    keywords: seo?.keywords ? (Array.isArray(seo.keywords) ? seo.keywords : seo.keywords) : undefined,
+    alternates: {
+      canonical: seo?.canonicalUrl || `${baseUrl}/services/${slug}`,
+    },
+    openGraph: {
+      title: seo?.title || service.title,
+      description: seo?.description || service.shortDescription,
+      url: `${baseUrl}/services/${slug}`,
+      siteName: 'Reddy Anti Bird Solutions',
+      images: [
+        {
+          url: seo?.ogImage || service.imageUrl || `${baseUrl}/logo_c.png`,
+          width: 1200,
+          height: 630,
+          alt: service.title,
+        },
+      ],
+      locale: 'en_US',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seo?.title || service.title,
+      description: seo?.description || service.shortDescription,
+      images: [seo?.ogImage || service.imageUrl || `${baseUrl}/logo_c.png`],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+      },
+    },
   };
 }
 
@@ -31,26 +65,26 @@ export default async function ServicePage({ params }) {
   const { slug } = await params;
 
   const service = await prisma.service.findUnique({
-  where: { slug },
-  include: {
-    features: true,
-    specifications: true,
-    gallery: true,
-    faqs: true,
-    testimonials: true,
-    seo: true,
+    where: { slug },
+    include: {
+      features: true,
+      specifications: true,
+      gallery: true,
+      faqs: true,
+      testimonials: true,
+      seo: true,
 
-    subServices: {
-      include: {
-        features: true,
-        specifications: true,
-        faqs: true,
-        testimonials: true,
-        seo: true,
+      subServices: {
+        include: {
+          features: true,
+          specifications: true,
+          faqs: true,
+          testimonials: true,
+          seo: true,
+        }
       }
     }
-  }
-});
+  });
 
 
   if (!service) {

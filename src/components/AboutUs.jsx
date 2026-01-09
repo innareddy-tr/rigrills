@@ -9,13 +9,9 @@ const AboutUs = () => {
         <div className="grid lg:grid-cols-2 gap-12 lg:items-center">
           <div>
             <h2 className="text-3xl text-teal-700 sm:text-4xl font-semibold tracking-tight">About Us</h2>
-            <span className="mt-2 text-base leading-relaxed text-gray-700">
-              At <span className="font-semibold text-teal-700">Reddy Anti Bird Solutions</span>, we make homes
-              <span className="font-semibold text-teal-700"> safer</span> and
-              <span className="font-semibold text-teal-700"> smarter</span> with durable invisible grills, bird nets, hangers & sports nets, and aluminum sliding windows. With years of experience, we deliver
-              <span className="font-semibold text-teal-700"> trusted installations</span> that protect families and enhance modern living.
-            </span>
-
+            <p className="mt-4 text-base leading-relaxed text-gray-700">
+              <span className="font-semibold text-teal-700">Reddy Anti Bird Solutions</span> specializes in modern balcony safety and bird control for residential and commercial properties. With expertise in anti-bird nets, safety nets, invisible grills, and ceiling hangers, we deliver <span className="font-semibold text-teal-700">durable, professional solutions</span> backed by quality materials, expert installation, and reliable customer support.
+            </p>
 
             <CollapsibleFeatures />
           </div>

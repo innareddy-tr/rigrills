@@ -43,10 +43,10 @@ const SpecializationsComponent = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-teal-700">
-            Our Specializations
+            Our Core Services
           </h2>
           <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-            Explore our range of safety and performance-driven solutions — engineered to protect, perform, and impress.
+            Explore our comprehensive range of safety and performance-driven solutions designed to protect your space and enhance modern living.
           </p>
         </div>
 
@@ -59,12 +59,12 @@ const SpecializationsComponent = () => {
             >
               {/* Image */}
               <div className="relative w-full h-56">
-  <img
-    src={service.imageUrl || '/logo_c.png'}
-    alt={service.title}
-    className="object-cover w-full h-full"
-  />
-</div>
+                <img
+                  src={service.imageUrl || '/logo_c.png'}
+                  alt={service.title}
+                  className="object-cover w-full h-full"
+                />
+              </div>
 
 
               {/* Content */}

@@ -34,9 +34,9 @@ const Hero = () => {
         self.selector(".banner-subtitle"),
         self.selector(".banner-cta"),
         self.selector(".banner-feature-btn")
-      ], { 
-        autoAlpha: 1, 
-        y: 0, 
+      ], {
+        autoAlpha: 1,
+        y: 0,
         scale: 1,
         duration: 0.9,
         ease: "power3.out"
@@ -46,7 +46,7 @@ const Hero = () => {
       // Image zoom
       gsap.to(self.selector("img"), {
         scale: 1.05, // slightly zoom in
-        y:20,
+        y: 20,
         ease: "none",
         scrollTrigger: {
           trigger: heroRef.current,
@@ -126,17 +126,17 @@ const Hero = () => {
         </div>
 
         {/* Main Title */}
-        <h1 className="banner-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-snug sm:leading-tight md:leading-[4rem]">
-          Unobstructed Views.
+        <h1 className="banner-title text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-snug sm:leading-tight md:leading-[3.5rem]">
+          Professional Anti Bird & Balcony Safety Solutions
           <br />
           <span className="bg-gradient-to-r from-teal-300 via-teal-200 to-sky-200 bg-clip-text text-transparent">
-            Uncompromised Safety.
+            for Homes and Buildings
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="banner-subtitle mt-4 text-sm sm:text-base md:text-lg text-gray-100 leading-relaxed max-w-md sm:max-w-xl md:max-w-2xl">
-          Elevate your space with sleek, rust-proof invisible grills — strong SS cables and secure locks for safety and style.
+          Safe, hygienic, and modern balcony solutions for apartments, villas, and commercial spaces.
         </p>
 
         {/* CTA Buttons */}

@@ -85,27 +85,13 @@ const WhyChooseUs = () => {
 
           <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
             <div className="flex items-center gap-3 mb-3">
-              <FiEye className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Uninterrupted Views
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              From invisible grills to aluminium windows and safety nets, our solutions enhance openness and natural
-              light while maintaining safety across balconies, windows, and staircases.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
               <FiShield className="text-teal-600 w-6 h-6" />
               <h4 className="font-semibold text-teal-700">
-                Engineered Protection
+                High-Quality Materials
               </h4>
             </div>
             <p className="text-gray-600 text-sm">
-              Built with premium materials — stainless steel grills, aluminium windows, HDPE nets, and more — meeting
-              real-world safety and durability needs across all installations.
+              UV-protected, weather-resistant materials designed for long-lasting performance in all conditions.
             </p>
           </div>
 
@@ -113,12 +99,59 @@ const WhyChooseUs = () => {
             <div className="flex items-center gap-3 mb-3">
               <FiStar className="text-teal-600 w-6 h-6" />
               <h4 className="font-semibold text-teal-700">
-                Effortless Living
+                Skilled Installation Team
               </h4>
             </div>
             <p className="text-gray-600 text-sm">
-              Clean finishes, minimal upkeep, and reliable performance across invisible grills, windows, safety nets, ceiling hangers, and cricket nets —
-              solutions that simply work.
+              Experienced and professional installation team ensuring precision and quality in every project.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-3 mb-3">
+              <FiEye className="text-teal-600 w-6 h-6" />
+              <h4 className="font-semibold text-teal-700">
+                Customized Solutions
+              </h4>
+            </div>
+            <p className="text-gray-600 text-sm">
+              Tailored solutions based on specific site requirements and customer needs.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-3 mb-3">
+              <FiShield className="text-teal-600 w-6 h-6" />
+              <h4 className="font-semibold text-teal-700">
+                Long-Lasting & Low-Maintenance
+              </h4>
+            </div>
+            <p className="text-gray-600 text-sm">
+              Durable products designed for minimal maintenance and maximum longevity.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-3 mb-3">
+              <FiStar className="text-teal-600 w-6 h-6" />
+              <h4 className="font-semibold text-teal-700">
+                Affordable & Transparent Pricing
+              </h4>
+            </div>
+            <p className="text-gray-600 text-sm">
+              Competitive pricing with clear, transparent quotations—no hidden costs.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
+            <div className="flex items-center gap-3 mb-3">
+              <FiEye className="text-teal-600 w-6 h-6" />
+              <h4 className="font-semibold text-teal-700">
+                Timely & Reliable Support
+              </h4>
+            </div>
+            <p className="text-gray-600 text-sm">
+              Prompt service delivery and dependable after-installation support for complete peace of mind.
             </p>
           </div>
         </div>

@@ -2,13 +2,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { FaInstagram, FaFacebookF, FaLinkedinIn, FaArrowRight, FaChevronRight } from 'react-icons/fa'; // Importing social icons from react-icons
-import { LinkIcon } from '@heroicons/react/outline'; // Import Heroicons' LinkIcon (you can also import others as needed)
+import { FaInstagram, FaFacebookF, FaLinkedinIn, FaArrowRight, FaChevronRight } from 'react-icons/fa';
 import Image from 'next/image';
-import services from '@/data/services';
-import projectsData from '@/data/projects';
 import { useMediaQuery } from "@mui/material";
-
 
 const Navbar = ({
   variant = "light",
@@ -20,8 +16,6 @@ const Navbar = ({
     { label: "Facebook", href: "https://www.facebook.com/invisiblegrills" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/invisiblegrills/" },
   ],
-
-  language = "EN",
   cta = [{ label: "Get Quote", href: "#cta" }, { label: "Check Warranty", href: "/check-warranty" }],
 }) => {
   const router = useRouter();
@@ -31,6 +25,7 @@ const Navbar = ({
   const isMobile = useMediaQuery("(max-width:750px)");
   const [services, setServices] = useState([]);
   const [projectsData, setProjectsData] = useState([]);
+
   useEffect(() => {
     const fetchServicesAndProjects = async () => {
       try {
@@ -41,9 +36,6 @@ const Navbar = ({
         if (data_s.success && data_p.success) {
           setServices(data_s.data || []);
           setProjectsData(data_p.data || []);
-
-        } else {
-          console(data.error || "Failed to fetch data");
         }
       } catch (err) {
         console.log(err.message);
@@ -57,11 +49,11 @@ const Navbar = ({
     Facebook: <FaFacebookF className="h-4 w-4  text-white" />,
     LinkedIn: <FaLinkedinIn className="h-4 w-4 text-white" />,
   };
-  const isDark = variant === 'dark'
 
-  // Scroll-aware state for subtle navbar animation
-  const [openDropdown, setOpenDropdown] = useState(null); // tracks which parent menu is open
+  const isDark = variant === 'dark'
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [scrolled, setScrolled] = useState(false)
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
@@ -69,34 +61,18 @@ const Navbar = ({
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Base header styling with smooth transitions
-  const headerClass = `
-    sticky top-0 z-40 w-full bg-white border-b transition-all duration-300
-    ${isDark
-      ? 'bg-gray-900/40 border-gray-800 backdrop-blur-sm'
-      : scrolled
-        ? 'bg-white/80 border-gray-200 backdrop-blur-md shadow-sm'
-        : 'bg-gray-50/80 border-gray-200 backdrop-blur-'
-    }
-  `
+  const headerClass = `sticky top-0 z-40 w-full bg-white border-b transition-all duration-300 ${isDark ? 'bg-gray-900/40 border-gray-800 backdrop-blur-sm' :
+    scrolled ? 'bg-white/80 border-gray-200 backdrop-blur-md shadow-sm' :
+      'bg-gray-50/80 border-gray-200 backdrop-blur-'}`
 
   const utilLink = 'text-gray-200 hover:text-teal-200'
-
-  const brandBox = isDark
-    ? "px-4 py-1 text-xl tracking-tight rounded bg-white/10 font-bold text-white"
-    : "px-4 py-1 text-xl tracking-tight rounded bg-teal-600 font-bold text-teal-100"
-
-  const linkBase = isDark
-    ? "text-sm text-white/80 hover:text-white transition duration-300 ease-in-out"
-    : "text-sm text-gray-700 hover:text-teal-600 transition duration-300 ease-in-out"
-
+  const linkBase = isDark ? "text-sm text-white/80 hover:text-white transition duration-300 ease-in-out" :
+    "text-sm text-gray-700 hover:text-teal-600 transition duration-300 ease-in-out"
   const active = isDark ? "text-white font-medium" : "text-teal-600 font-medium"
+  const ctaClass = isDark ?
+    "hidden sm:inline-flex rounded-md border border-white/70 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition" :
+    "hidden sm:inline-flex rounded-md bg-gradient-to-br from-teal-600 to-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 transition duration-300 ease-in-out"
 
-  const ctaClass = isDark
-    ? "hidden sm:inline-flex rounded-md border border-white/70 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition"
-    : "hidden sm:inline-flex rounded-md bg-gradient-to-br from-teal-600 to-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 transition duration-300 ease-in-out"
-
-  // Sliding underline for desktop
   const navRef = useRef(null)
   const linkRefs = useRef([])
   const [underline, setUnderline] = useState({ left: 0, width: 0, visible: false })
@@ -122,13 +98,9 @@ const Navbar = ({
         { label: "See All", href: "/projects" },
       ],
     },
-    // Make Contact direct, no children
     { href: "/contact", label: "Contact", active: pathname?.includes("/contact") },
     { href: "/blog", label: "Blog", active: pathname?.includes("/blog") },
   ];
-
-
-
 
   const recalcUnderline = () => {
     const container = navRef.current
@@ -156,48 +128,50 @@ const Navbar = ({
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // 👇 Mobile menu state
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false)
   const toggleMobileMenu = () => setMobileMenuOpen(!isMobileMenuOpen)
-
-  // Ref for dropdown container to detect outside clicks
   const dropdownRef = useRef(null)
+  const mobileMenuRef = useRef(null) // New ref for mobile menu
 
-  // Close dropdowns when pathname changes (navigation)
+  // Close dropdown and mobile menu on navigation
   useEffect(() => {
     setOpenDropdown(null)
-    setMobileMenuOpen(false)
+    // Only close mobile menu after a small delay to allow clicks to register
+    const timer = setTimeout(() => {
+      setMobileMenuOpen(false)
+    }, 100)
+    return () => clearTimeout(timer)
   }, [pathname])
 
-  // Close dropdowns when clicking outside
+  // Close dropdown when clicking outside (Desktop & Mobile safe)
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      const isOutsideDesktop = dropdownRef.current && !dropdownRef.current.contains(event.target);
+      const isOutsideMobile = mobileMenuRef.current && !mobileMenuRef.current.contains(event.target);
+
+      // Only close if clicked outside BOTH desktop nav AND mobile menu
+      if (isOutsideDesktop && isOutsideMobile) {
         setOpenDropdown(null)
       }
     }
-
     if (openDropdown !== null) {
       document.addEventListener('mousedown', handleClickOutside)
     }
-
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
   }, [openDropdown])
 
   const handleDropdownClick = (index) => {
-    // Toggle the dropdown visibility for the clicked menu item
     setOpenDropdown(openDropdown === index ? null : index);
   };
 
   const handleNavigation = (href, children, index) => {
     if (children && children.length > 0) {
-      handleDropdownClick(index); // Toggle dropdown if children exist
+      handleDropdownClick(index);
     } else {
-      // Use Next.js router to navigate
       router.push(href);
-      setOpenDropdown(null) // Close dropdown when navigating
+      setOpenDropdown(null)
     }
   };
 
@@ -205,13 +179,7 @@ const Navbar = ({
     <header className={headerClass} data-scrolled={scrolled ? 'true' : 'false'}>
       {isUtilityBarVisible && !isMobile && (
         <div className="bg-teal-700 w-full transition-all duration-300">
-          <div className="
-            mx-auto max-w-7xl w-full 
-            px-4 sm:px-6 lg:px-8 
-            flex flex-wrap items-center justify-between 
-            text-xs text-gray-200 h-auto py-2 sm:py-0 min-h-8
-          ">
-            {/* Left side: contact info */}
+          <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between text-xs text-gray-200 h-auto py-2 sm:py-0 min-h-8">
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-center sm:justify-start mb-2 sm:mb-0">
               <Link href={`tel:${phone.replace(/\s+/g, '')}`} className={`${utilLink} flex items-center gap-1`}>
                 <span className="hidden sm:inline">📞</span>{phone}
@@ -220,25 +188,15 @@ const Navbar = ({
                 {email}
               </Link>
             </div>
-
-            {/* Right side: socials, language, close */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-center sm:justify-end">
-              {/* Socials */}
               <div className="flex items-center gap-4">
                 {socials.map((social, i) => (
                   <Link key={i} href={social.href} aria-label={social.label}>
-                    {socialIcons[social.label]} {/* Dynamically render the appropriate icon */}
+                    {socialIcons[social.label]}
                   </Link>
                 ))}
               </div>
-
-
-              {/* Close button */}
-              <button
-                onClick={toggleUtilityBar}
-                className={`ml-2 sm:ml-4 ${utilLink}`}
-                aria-label="Close utility bar"
-              >
+              <button onClick={toggleUtilityBar} className={`ml-2 sm:ml-4 ${utilLink}`} aria-label="Close utility bar">
                 ✕
               </button>
             </div>
@@ -246,20 +204,11 @@ const Navbar = ({
         </div>
       )}
 
-
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-[padding] duration-300">
         <div className={`flex items-center justify-between transition-all duration-300`}>
-          {/* Logo */}
           <Link href="/" className="inline-flex items-center gap-2 p-1">
             <div className="h-4 md:h-8 w-4 md:w-8" />
-            <Image
-              src='/logo_c.png'
-              alt='RIG'
-              height={600} // restrict height to navbar height
-              width={600}  // optional, Next.js will auto-scale if you omit
-              className="h-8 md:h-12 w-auto" // h-10 = 2.5rem ~ 40px
-              fetchPriority="high" // optional: preloads logo for better LCP
-            />
+            <Image src='/logo_c.png' alt='RIG' height={600} width={600} className="h-8 md:h-12 w-auto" fetchPriority="high" />
           </Link>
 
           <nav ref={navRef} className="hidden md:flex items-center gap-8 relative">
@@ -273,27 +222,18 @@ const Navbar = ({
                     {l.label}
                     {l.children && (
                       <svg className="h-3 w-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          fillRule="evenodd"
-                          d="M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.062a.75.75 0 111.08 1.04l-4.25 4.65a.75.75 0 01-1.08 0l-4.25-4.65a.75.75 0 01.02-1.06z"
-                          clipRule="evenodd"
-                        />
+                        <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.062a.75.75 0 111.08 1.04l-4.25 4.65a.75.75 0 01-1.08 0l-4.25-4.65a.75.75 0 01.02-1.06z" clipRule="evenodd" />
                       </svg>
                     )}
                   </button>
-
                   {l.children && (
-                    <div
-                      className={`absolute left-0 top-full mt-2 min-w-[220px] max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 transition-all duration-300 z-50 ${openDropdown === i ? "opacity-100 visible" : "invisible"
-                        }`}
-                    >
+                    <div className={`absolute left-0 top-full mt-2 min-w-[220px] max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 transition-all duration-300 z-50 ${openDropdown === i ? "opacity-100 visible" : "invisible"}`}>
                       {l.children.map((child, j) => (
                         <Link
                           key={j}
                           href={child.href}
                           onClick={() => setOpenDropdown(null)}
-                          className={`group block px-4 py-2 text-gray-700 hover:text-teal-600 hover:bg-teal-50 text-sm ${j === l.children.length - 1 ? "font-medium text-teal-600" : ""
-                            }`}
+                          className={`group block px-4 py-2 text-gray-700 hover:text-teal-600 hover:bg-teal-50 text-sm ${j === l.children.length - 1 ? "font-medium text-teal-600" : ""}`}
                         >
                           {child.label}
                           {j === l.children.length - 1 && (
@@ -306,36 +246,15 @@ const Navbar = ({
                 </div>
               ))}
             </div>
-
-            <span
-              aria-hidden="true"
-              className={`absolute -bottom-1 h-0.5 bg-teal-600 transition-all duration-300 ease-out ${underline.visible ? 'opacity-100' : 'opacity-0'}`}
-              style={{ left: underline.left, width: underline.width }}
-            />
+            <span aria-hidden="true" className={`absolute -bottom-1 h-0.5 bg-teal-600 transition-all duration-300 ease-out ${underline.visible ? 'opacity-100' : 'opacity-0'}`} style={{ left: underline.left, width: underline.width }} />
           </nav>
 
-
-
           <div className="flex items-center gap-3">
-            <Link href="#cta" className={ctaClass}>
-              Get Quote
-            </Link>
-
-            {/* Check Warranty link */}
-            <Link
-              href="/check-warranty"
-              className="hidden sm:inline-flex rounded-md border border-teal-600 px-4 py-2 text-sm font-medium text-teal-600 hover:bg-teal-50 transition"
-            >
+            <Link href="#cta" className={ctaClass}>Get Quote</Link>
+            <Link href="/check-warranty" className="hidden sm:inline-flex rounded-md border border-teal-600 px-4 py-2 text-sm font-medium text-teal-600 hover:bg-teal-50 transition">
               Check Warranty
             </Link>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={toggleMobileMenu}
-              className={`md:hidden inline-flex items-center justify-center rounded-md p-2 ${isDark ? 'hover:bg-white/10' : 'hover:bg-gray-100'
-                } transition`}
-              aria-label="Toggle menu"
-            >
+            <button onClick={toggleMobileMenu} className={`md:hidden inline-flex items-center justify-center rounded-md p-2 ${isDark ? 'hover:bg-white/10' : 'hover:bg-gray-100'} transition`} aria-label="Toggle menu">
               <svg className={`h-5 w-5 text-teal-700`} viewBox="0 0 24 24" fill="none">
                 {isMobileMenuOpen ? (
                   <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -345,50 +264,55 @@ const Navbar = ({
               </svg>
             </button>
           </div>
-
         </div>
 
-        {/* 👇 Mobile Menu (collapsible) */}
+        {/* 👇 MOBILE MENU - Clean Implementation */}
         {isMobileMenuOpen && (
-          <div
-            className={`
-              absolute top-12 left-0 w-full
-              bg-white
-              md:hidden flex flex-col gap-2 py-4 px-4
-              z-50
-              animate-fadeIn
-            `}
-          >
+          <div ref={mobileMenuRef} className="absolute top-12 left-0 w-full bg-white md:hidden flex flex-col gap-2 py-4 px-4 z-50 animate-fadeIn shadow-lg border-t border-gray-200">
             {links.map((l, i) => (
-              <div key={l.href} className="flex flex-col gap-1">
-                <button
-                  onClick={() => {
-                    if (l.children) {
-                      setOpenDropdown(openDropdown === i ? null : i);
-                    } else {
-                      router.push(l.href); // navigate to the link
-                      setMobileMenuOpen(false);
-                    }
-                  }
-                  }
-                  className={`${linkBase} ${l.active ? active : ""} w-full text-left flex justify-between items-center py-2`}
-                >
-                  {l.label}
-                  {l.children && (
-                    <span className={`transition-transform duration-200 ${openDropdown === i ? 'rotate-90' : ''}`}>
-                      <FaChevronRight />
+              <div key={`mobile-${i}`} className="flex flex-col">
+                <div className="flex items-center justify-between">
+                  {/* Main link - Only clickable if NO children */}
+                  {l.children && l.children.length > 0 ? (
+                    <span className={`${linkBase} ${l.active ? active : ""} flex-1 py-2 block`}>
+                      {l.label}
                     </span>
+                  ) : (
+                    <Link
+                      href={l.href}
+                      className={`${linkBase} ${l.active ? active : ""} flex-1 py-2 block`}
+                    >
+                      {l.label}
+                    </Link>
                   )}
-                </button>
 
-                {l.children && openDropdown === i && (
-                  <div className="pl-4 flex flex-col gap-1">
+                  {/* Chevron for dropdown toggle ONLY */}
+                  {l.children && l.children.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        setOpenDropdown(openDropdown === i ? null : i);
+                      }}
+                      className="p-2 hover:bg-gray-100 rounded transition-colors"
+                      aria-label={`Toggle ${l.label} submenu`}
+                    >
+                      <FaChevronRight
+                        className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${openDropdown === i ? 'rotate-90' : ''}`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {/* Dropdown children */}
+                {l.children && l.children.length > 0 && openDropdown === i && (
+                  <div className="pl-6 flex flex-col gap-1 mt-1 py-2 bg-gray-50 rounded">
                     {l.children.map((child, j) => (
                       <Link
-                        key={j}
+                        key={`child-${i}-${j}`}
                         href={child.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="text-gray-600 hover:text-teal-600 block py-1 text-sm"
+                        className="text-gray-600 hover:text-teal-600 py-2 text-sm transition-colors"
                       >
                         {child.label}
                       </Link>
@@ -398,23 +322,20 @@ const Navbar = ({
               </div>
             ))}
 
-            {
-              cta.map((cta, i) => (
+            {/* CTA Buttons */}
+            <div className="flex flex-col gap-2 mt-4 pt-4 border-t border-gray-200">
+              {cta.map((ctaItem, i) => (
                 <Link
-                  key={i}
-                  href={cta.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="mt-3 rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700"
+                  key={`cta-${i}`}
+                  href={ctaItem.href}
+                  className="rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 text-center transition-colors"
                 >
-                  {cta.label}
+                  {ctaItem.label}
                 </Link>
-              ))
-            }
-
+              ))}
+            </div>
           </div>
         )}
-
-
       </div>
     </header>
   )
