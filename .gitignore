@@ -48,3 +48,7 @@ texts.txt
 
 # Authentication tokens
 .npmrc
+
+
+# Ignore local docs / temp files
+ignore/
