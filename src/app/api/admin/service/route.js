@@ -89,6 +89,7 @@ export async function POST(request) {
       null
     );
     const applications = safeJsonParse(formData.get("applications"), null);
+    const comparisonTable = safeJsonParse(formData.get("comparisonTable"), null);
 
     // ------------------------------
     // COVER IMAGE
@@ -193,6 +194,7 @@ export async function POST(request) {
         moreInfoUrl,
         applications,
         warrantyComponents,
+        comparisonTable,
         seo: seo?.title ? { create: seo } : undefined,
         features: features.length ? { create: features } : undefined,
         specifications: specifications.length

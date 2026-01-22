@@ -35,6 +35,7 @@ model Service {
   testimonials   Testimonial[]
 
   warrantyComponents Json?
+  comparisonTable    Json?
   subServices       SubService[]
 
   orderItems        OrderItem[]   // ← REQUIRED for relation clarity

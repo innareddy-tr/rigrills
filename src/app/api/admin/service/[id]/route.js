@@ -122,6 +122,7 @@ export async function PATCH(request, { params }) {
       formData.get("warrantyComponents"),
       []
     );
+    const comparisonTable = safeJsonParse(formData.get("comparisonTable"), null);
 
     // ------------------------------------
     // COVER IMAGE
@@ -217,6 +218,7 @@ export async function PATCH(request, { params }) {
         moreInfoUrl,
         applications,
         warrantyComponents: warrantyComponents || [],
+        comparisonTable: comparisonTable || undefined,
         features: { deleteMany: {}, create: cleanedFeatures },
         specifications: { deleteMany: {}, create: cleanedSpecifications },
         faqs: { deleteMany: {}, create: cleanedFaqs },
@@ -224,11 +226,11 @@ export async function PATCH(request, { params }) {
         gallery: { create: newGallery },
         seo: seo?.title
           ? {
-              upsert: {
-                update: seo,
-                create: seo,
-              },
-            }
+            upsert: {
+              update: seo,
+              create: seo,
+            },
+          }
           : undefined,
       },
     });
@@ -324,35 +326,35 @@ export async function PATCH(request, { params }) {
         warrantyComponents: s.warrantyComponents || null,
         features: existing
           ? {
-              deleteMany: { subServiceId: existing.id },
-              create: cleanedSubFeatures,
-            }
+            deleteMany: { subServiceId: existing.id },
+            create: cleanedSubFeatures,
+          }
           : { create: cleanedSubFeatures },
         specifications: existing
           ? {
-              deleteMany: { subServiceId: existing.id },
-              create: cleanedSubSpecifications,
-            }
+            deleteMany: { subServiceId: existing.id },
+            create: cleanedSubSpecifications,
+          }
           : { create: cleanedSubSpecifications },
         faqs: existing
           ? {
-              deleteMany: { subServiceId: existing.id },
-              create: cleanedSubFaqs,
-            }
+            deleteMany: { subServiceId: existing.id },
+            create: cleanedSubFaqs,
+          }
           : { create: cleanedSubFaqs },
         testimonials: existing
           ? {
-              deleteMany: { subServiceId: existing.id },
-              create: cleanedSubTestimonials,
-            }
+            deleteMany: { subServiceId: existing.id },
+            create: cleanedSubTestimonials,
+          }
           : { create: cleanedSubTestimonials },
         seo: s.seo?.title
           ? {
-              upsert: {
-                update: s.seo,
-                create: s.seo,
-              },
-            }
+            upsert: {
+              update: s.seo,
+              create: s.seo,
+            },
+          }
           : undefined,
       };
 

@@ -12,9 +12,8 @@ const Navbar = ({
   phone = "+91 9676282296",
   email = "reddyantibirdsolutions@gmai.com ",
   socials = [
-    { label: "Instagram", href: "https://www.instagram.com/invisiblegrills/" },
-    { label: "Facebook", href: "https://www.facebook.com/invisiblegrills" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/invisiblegrills/" },
+    { label: "Instagram", href: "https://www.instagram.com/reddy_antibird_solutions/" },
+    { label: "Facebook", href: "https://facebook.com/ReddyAntibirdSolutions" },
   ],
   cta = [{ label: "Get Quote", href: "#cta" }, { label: "Check Warranty", href: "/check-warranty" }],
 }) => {
@@ -61,17 +60,17 @@ const Navbar = ({
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const headerClass = `sticky top-0 z-40 w-full bg-white border-b transition-all duration-300 ${isDark ? 'bg-gray-900/40 border-gray-800 backdrop-blur-sm' :
-    scrolled ? 'bg-white/80 border-gray-200 backdrop-blur-md shadow-sm' :
-      'bg-gray-50/80 border-gray-200 backdrop-blur-'}`
+  const headerClass = `sticky top-0 z-40 w-full transition-all duration-500 border-b ${isDark ? 'bg-gray-900/60 border-gray-800 backdrop-blur-lg' :
+    scrolled ? 'bg-white/90 border-gray-200 backdrop-blur-xl shadow-md' :
+      'bg-white/50 border-transparent backdrop-blur-md'}`
 
-  const utilLink = 'text-gray-200 hover:text-teal-200'
-  const linkBase = isDark ? "text-sm text-white/80 hover:text-white transition duration-300 ease-in-out" :
-    "text-sm text-gray-700 hover:text-teal-600 transition duration-300 ease-in-out"
-  const active = isDark ? "text-white font-medium" : "text-teal-600 font-medium"
+  const utilLink = 'text-gray-300 hover:text-white transition-colors duration-200'
+  const linkBase = isDark ? "text-sm text-white/90 hover:text-white transition duration-300 ease-in-out font-medium" :
+    "text-sm text-gray-700 hover:text-teal-700 transition duration-300 ease-in-out font-medium"
+  const active = isDark ? "text-white" : "text-teal-700"
   const ctaClass = isDark ?
-    "hidden sm:inline-flex rounded-md border border-white/70 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition" :
-    "hidden sm:inline-flex rounded-md bg-gradient-to-br from-teal-600 to-sky-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700 transition duration-300 ease-in-out"
+    "hidden sm:inline-flex rounded-full border border-white/70 px-5 py-2 text-sm font-semibold text-white hover:bg-white hover:text-teal-900 transition duration-300" :
+    "hidden sm:inline-flex rounded-full bg-gradient-to-r from-teal-600 to-teal-500 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-teal-500/30 hover:shadow-teal-500/40 hover:-translate-y-0.5 transition duration-300 ease-in-out"
 
   const navRef = useRef(null)
   const linkRefs = useRef([])
@@ -103,6 +102,7 @@ const Navbar = ({
   ];
 
   const recalcUnderline = () => {
+    // ... logic remains same, mostly likely handled by existing code but I'm rewriting block to be safe
     const container = navRef.current
     if (!container) return
     const idx = links.findIndex(l => l.active)
@@ -178,25 +178,26 @@ const Navbar = ({
   return (
     <header className={headerClass} data-scrolled={scrolled ? 'true' : 'false'}>
       {isUtilityBarVisible && !isMobile && (
-        <div className="bg-teal-700 w-full transition-all duration-300">
-          <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between text-xs text-gray-200 h-auto py-2 sm:py-0 min-h-8">
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-center sm:justify-start mb-2 sm:mb-0">
-              <Link href={`tel:${phone.replace(/\s+/g, '')}`} className={`${utilLink} flex items-center gap-1`}>
-                <span className="hidden sm:inline">📞</span>{phone}
+        <div className="bg-teal-950 w-full transition-all duration-300">
+          <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between text-xs text-gray-300 h-auto py-2 sm:py-0 min-h-[36px] tracking-wide">
+            <div className="flex flex-wrap items-center gap-6 w-full sm:w-auto justify-center sm:justify-start mb-2 sm:mb-0">
+              <Link href={`tel:${phone.replace(/\s+/g, '')}`} className={`${utilLink} flex items-center gap-1.5 font-medium`}>
+                <span className="hidden sm:inline opacity-70">Phone:</span>{phone}
               </Link>
-              <Link href={`mailto:${email}`} className={`${utilLink} truncate max-w-[180px] sm:max-w-none`}>
-                {email}
+              <span className="hidden sm:inline w-px h-3 bg-gray-700"></span>
+              <Link href={`mailto:${email}`} className={`${utilLink} truncate max-w-[180px] sm:max-w-none flex items-center gap-1.5 font-medium`}>
+                <span className="hidden sm:inline opacity-70">Email:</span>{email}
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full sm:w-auto justify-center sm:justify-end">
               <div className="flex items-center gap-4">
                 {socials.map((social, i) => (
-                  <Link key={i} href={social.href} aria-label={social.label}>
+                  <Link key={i} href={social.href} aria-label={social.label} target="_blank" className="hover:text-white transition-transform hover:-translate-y-0.5">
                     {socialIcons[social.label]}
                   </Link>
                 ))}
               </div>
-              <button onClick={toggleUtilityBar} className={`ml-2 sm:ml-4 ${utilLink}`} aria-label="Close utility bar">
+              <button onClick={toggleUtilityBar} className={`ml-4 ${utilLink} hover:text-white`} aria-label="Close utility bar">
                 ✕
               </button>
             </div>
@@ -205,7 +206,7 @@ const Navbar = ({
       )}
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 transition-[padding] duration-300">
-        <div className={`flex items-center justify-between transition-all duration-300`}>
+        <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'py-2' : 'py-4'}`}>
           <Link href="/" className="inline-flex items-center gap-2 p-1">
             <div className="h-4 md:h-8 w-4 md:w-8" />
             <Image src='/logo_c.png' alt='RIG' height={600} width={600} className="h-8 md:h-12 w-auto" fetchPriority="high" />

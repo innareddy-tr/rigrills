@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { TestimonialsForm, FaqsForm, FeaturesForm, SpecificationsForm, GalleryForm, SeoForm } from "@/components/admin/service";
+import ComparisonTableForm from "@/components/admin/service/ComparisonTableForm";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Checkbox } from "@/components/ui/checkbox"
 
@@ -83,6 +84,7 @@ const ServiceDetailsPage = () => {
     formData.append("features", JSON.stringify(service.features || []));
     formData.append("specifications", JSON.stringify(service.specifications || []));
     formData.append("warrantyComponents", JSON.stringify(service.warrantyComponents || []));
+    formData.append("comparisonTable", JSON.stringify(service.comparisonTable || { columns: [], rows: [] }));
     formData.append("faqs", JSON.stringify(service.faqs || []));
     formData.append("testimonials", JSON.stringify(service.testimonials || []));
     formData.append("seo", JSON.stringify(service.seo || {}));
@@ -305,6 +307,7 @@ const ServiceDetailsPage = () => {
             <TabsTrigger className="cursor-pointer" value="gallery">Gallery</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="faq">FAQ</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="testimonials">Testimonials</TabsTrigger>
+            <TabsTrigger className="cursor-pointer" value="comparison">Comparison Table</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="seo">SEO</TabsTrigger>
           </TabsList>
 
@@ -345,6 +348,13 @@ const ServiceDetailsPage = () => {
 
           <TabsContent value="seo">
             <SeoForm existingSeo={service.seo} onChange={(seo) => setService({ ...service, seo })} />
+          </TabsContent>
+
+          <TabsContent value="comparison">
+            <ComparisonTableForm
+              value={service.comparisonTable || { columns: [], rows: [] }}
+              onChange={(data) => setService({ ...service, comparisonTable: data })}
+            />
           </TabsContent>
         </Tabs>
         <Divider />

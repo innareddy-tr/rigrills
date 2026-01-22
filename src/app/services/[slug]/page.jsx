@@ -3,6 +3,8 @@ import ServiceDetails from '@/components/ServiceDetails';
 import prisma from '@/lib/prisma';
 import WarrantyComponent from '@/components/admin/service/WarrantyComponent';
 
+export const dynamic = 'force-dynamic';
+
 // Dynamic metadata based on slug
 export async function generateMetadata({ params }) {
   const { slug } = await params;

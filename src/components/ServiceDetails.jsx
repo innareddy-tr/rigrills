@@ -36,7 +36,7 @@ const ServiceDetails = ({ service }) => {
     if (typeof content === 'string') {
       try {
         const parsed = JSON.parse(content);
-        if (parsed && typeof parsed === 'object' && parsed.type === 'doc') {
+        if (parsed && typeof parsed === 'object') {
           return parsed;
         }
       } catch (e) {
@@ -47,6 +47,15 @@ const ServiceDetails = ({ service }) => {
   };
 
   const descriptionContent = getParsedContent(description);
+
+  let comparisonTable = service.comparisonTable;
+  if (typeof comparisonTable === 'string') {
+    try {
+      comparisonTable = JSON.parse(comparisonTable);
+    } catch {
+      comparisonTable = null;
+    }
+  }
 
   return (
     <article className="bg-white relative">
@@ -72,14 +81,6 @@ const ServiceDetails = ({ service }) => {
                 >
                   {callToAction?.buttonLabel || 'Request Quote'}
                 </a>
-                {moreInfoUrl && (
-                  <a
-                    href={moreInfoUrl}
-                    className="rounded-xl border-2 border-teal-400 px-8 py-4 text-teal-700 font-medium hover:bg-teal-50 transition"
-                  >
-                    Learn More
-                  </a>
-                )}
               </div>
             </div>
 
@@ -135,7 +136,7 @@ const ServiceDetails = ({ service }) => {
           <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-6">
               <h2 className="text-3xl font-semibold text-teal-700 text-center mb-12">
-                Gallery & Installation Shots
+                Gallery
               </h2>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {gallery.map((img, index) => (
@@ -397,6 +398,64 @@ const ServiceDetails = ({ service }) => {
 
 
 
+      {/* COMPARISON TABLE */}
+      {comparisonTable?.columns?.length > 0 && (
+        <GsapReveal triggerOnView>
+          <section className="py-20 bg-white">
+            <div className="max-w-6xl mx-auto px-6">
+              <h2 className="text-3xl font-bold text-teal-700 mb-12 text-center">
+                Comparison
+              </h2>
+              <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-teal-50 text-teal-900 border-b border-gray-200">
+                      {comparisonTable.columns.map((colRaw, i) => {
+                        const col = typeof colRaw === 'string' ? { label: colRaw } : colRaw;
+                        const widthStyle = col.width ? { width: `${(col.width / 12) * 100}%` } : {};
+
+                        return (
+                          <th
+                            key={i}
+                            className={`px-6 py-4 font-semibold text-lg whitespace-nowrap ${col.isKey ? 'bg-teal-100 text-teal-800' : ''}`}
+                            style={widthStyle}
+                          >
+                            {col.label}
+                          </th>
+                        );
+                      })}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {comparisonTable.rows.map((row, rIdx) => (
+                      <tr key={rIdx} className="hover:bg-gray-50 transition-colors">
+                        {row.map((cell, cIdx) => {
+                          const colRaw = comparisonTable.columns[cIdx];
+                          const col = typeof colRaw === 'string' ? { label: colRaw } : colRaw;
+
+                          let cellClass = "px-6 py-4 text-gray-700";
+                          if (col.isKey) cellClass += " bg-teal-50/30 font-medium";
+                          if (col.highlight) cellClass += " font-bold";
+
+                          if (col.type === 'positive') cellClass += " text-green-600";
+                          else if (col.type === 'negative') cellClass += " text-red-500";
+
+                          return (
+                            <td key={cIdx} className={cellClass}>
+                              {cell}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </GsapReveal>
+      )}
+
       {(specifications || applications?.length > 0) && (
         <GsapReveal triggerOnView>
           <section className="py-20 bg-white">
@@ -433,7 +492,7 @@ const ServiceDetails = ({ service }) => {
                 {applications?.length > 0 && (
                   <div>
                     <h2 className="text-3xl font-bold text-teal-700 mb-8">
-                      Suitable For
+                      Applications
                     </h2>
 
                     <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">

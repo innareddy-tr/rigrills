@@ -8,6 +8,7 @@ import SubServicesForm from "@/components/admin/service/SubServicesForm";
 
 
 import { TestimonialsForm, FaqsForm, FeaturesForm, SpecificationsForm, GalleryForm, SeoForm } from "@/components/admin/service";
+import ComparisonTableForm from "@/components/admin/service/ComparisonTableForm";
 import React, { useEffect, useState } from "react";
 import Divider from "@/components/Divider";
 import { useRouter } from "next/navigation";
@@ -50,6 +51,7 @@ const AdminCreatePage = () => {
   const [seoList, setSeoList] = useState([]);
   const [subServices, setSubServices] = useState([]);
   const [warrantyComponents, setWarrantyComponents] = useState([]);
+  const [comparisonTable, setComparisonTable] = useState({ columns: [], rows: [] });
 
 
   const handleCreateService = async (e) => {
@@ -96,6 +98,7 @@ const AdminCreatePage = () => {
         }
       });
       formData.append("warrantyComponents", JSON.stringify(warrantyComponents || []));
+      formData.append("comparisonTable", JSON.stringify(comparisonTable || { columns: [], rows: [] }));
       // Append gallery files
       gallery.forEach((img) => {
         if (img.file) {
@@ -139,6 +142,7 @@ const AdminCreatePage = () => {
         });
         setSubServices([]);
         setWarrantyComponents([]);
+        setComparisonTable({ columns: [], rows: [] });
 
 
       } else {
@@ -288,6 +292,7 @@ const AdminCreatePage = () => {
             <TabsTrigger className="cursor-pointer" value="gallery">Gallery</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="faq">FAQ</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="testimonials">Testimonials</TabsTrigger>
+            <TabsTrigger className="cursor-pointer" value="comparison">Comparison Table</TabsTrigger>
             <TabsTrigger className="cursor-pointer" value="seo">SEO</TabsTrigger>
           </TabsList>
 
@@ -335,6 +340,10 @@ const AdminCreatePage = () => {
 
           <TabsContent value="seo">
             <SeoForm existingSeo={seoList} onChange={setSeoList} />
+          </TabsContent>
+
+          <TabsContent value="comparison">
+            <ComparisonTableForm value={comparisonTable} onChange={setComparisonTable} />
           </TabsContent>
 
         </Tabs>
