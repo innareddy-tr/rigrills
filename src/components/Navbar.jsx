@@ -10,7 +10,7 @@ const Navbar = ({
   variant = "light",
   showUtilityBar = true,
   phone = "+91 9676282296",
-  email = "reddyantibirdsolutions@gmail.com ",
+  email = "reddyantibirdsolutions@gmail.com",
   socials = [
     { label: "Instagram", href: "https://www.instagram.com/reddy_antibird_solutions/" },
     { label: "Facebook", href: "https://facebook.com/ReddyAntibirdSolutions" },
