@@ -6,7 +6,7 @@ const CommonHero = ({
   eyebrow = "",
   title,
   subtitle = "",
-  primaryCta = { label: "Get a free quote", href: "/contact" },
+  primaryCta = { label: "Get a free quote", href: "/get-started" },
   secondaryCta = null,
   mediaSrc = null,
   mediaAlt = "",

@@ -15,7 +15,7 @@ const AboutPage = () => {
             eyebrow="About Us"
             title="Safety that leaves your view alone"
             subtitle="We design and install premium invisible grills that integrate effortlessly with modern architecture—combining safety, durability, and unobstructed aesthetics."
-            primaryCta={{ label: 'Get a Quote', href: '/contact' }}
+            primaryCta={{ label: 'Get a Quote', href: '/get-started' }}
             secondaryCta={{ label: 'View Projects', href: '/projects' }}
             mediaNote="Installation or hero image placeholder"
             mediaSrc='/images/site/about-hero-tower.png'

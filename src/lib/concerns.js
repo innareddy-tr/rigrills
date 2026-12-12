@@ -1,0 +1,51 @@
+// What customers want protection from. Used by the home page cards and the enquiry form.
+export const CONCERNS = [
+  {
+    key: "child",
+    title: "Child safety",
+    text: "Slim grills or nets close the open side, so little ones can play on the balcony.",
+    image: "/images/protect/art-child.webp",
+    alt: "Cartoon toddler playing safely behind invisible grill cables",
+    tone: "bg-[#6413fd] text-white",
+  },
+  {
+    key: "fall",
+    title: "Falls from balconies",
+    text: "A floor-to-ceiling barrier for high floors that protects adults, elders and pets.",
+    image: "/images/protect/art-fall.webp",
+    alt: "Grandparent with tea on a balcony enclosed by a safety net",
+    tone: "bg-[#f0742a] text-white",
+  },
+  {
+    key: "bird",
+    title: "Birds and pigeons",
+    text: "Anti-bird netting stops nesting and droppings while air and light still pass.",
+    image: "/images/protect/art-bird.webp",
+    alt: "Pigeons kept away from a netted window",
+    tone: "bg-[#f24d99] text-white",
+  },
+  {
+    key: "rockfall",
+    title: "Rocks from hills",
+    text: "Heavy steel mesh on slopes helps hold loose stones above homes and roads.",
+    image: "/images/protect/art-rockfall.webp",
+    alt: "Steel net holding boulders on a hillside above a house",
+    tone: "bg-[#627ff5] text-white",
+  },
+  {
+    key: "thief",
+    title: "Thieves and intruders",
+    text: "Grills on windows and balconies add a barrier against easy entry.",
+    image: "/images/protect/art-thief.webp",
+    alt: "Cartoon burglar stopped by a window with steel cable grills",
+    tone: "bg-[#330685] text-white",
+  },
+  {
+    key: "trees",
+    title: "Falling branches and debris",
+    text: "Overhead nets catch branches, leaves and coconuts before they reach you.",
+    image: "/images/protect/art-trees.webp",
+    alt: "Net above a house catching a broken branch and coconuts",
+    tone: "bg-[#fdd621] text-ink",
+  },
+];

@@ -1,6 +1,7 @@
 import React from 'react'
 import Hero from '@/components/Hero'
 import Highlights from '@/components/Highlights'
+import ProtectionGallery from '@/components/ProtectionGallery'
 import Specializations from '@/components/Specializations'
 import Statement from '@/components/Statement'
 import Achievements from '@/components/Achievements'
@@ -18,6 +19,7 @@ const LandingPage = () => {
     <div className="min-h-screen flex flex-col">
       <main className="flex-1">
         <Hero />
+        <ProtectionGallery />
         <Highlights />
         <Specializations />
         <Statement />

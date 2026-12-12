@@ -61,17 +61,17 @@ const Navbar = () => {
 
   return (
     <header className={`site-header sticky top-0 z-40 w-full transition-colors duration-300 ${scrolled && !menuOpen ? "" : "bg-paper"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-3">
-        <Link href="/" className={`flex shrink-0 items-center rounded-xl px-2 py-1 ${chip}`}>
-          <Image src="/logo_c.png" alt="Reddy Anti Bird Solutions" width={600} height={600} className="h-9 md:h-11 w-auto" priority />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 py-1.5">
+        <Link href="/" className={`flex shrink-0 items-center rounded-xl px-2 py-0.5 ${chip}`}>
+          <Image src="/logo_c.png" alt="Reddy Anti Bird Solutions" width={600} height={600} className="h-8 md:h-9 w-auto" priority />
         </Link>
 
-        <nav className={`hidden lg:flex items-center gap-1 rounded-xl p-1 ${scrolled ? "bg-white shadow-md shadow-ink/10" : "bg-panel"}`}>
+        <nav className={`hidden lg:flex items-center gap-1 rounded-xl p-0.5 ${scrolled ? "bg-white shadow-md shadow-ink/10" : "bg-panel"}`}>
           {links.map((l) => (
             <div key={l.href} className="group relative">
               <Link
                 href={l.href}
-                className={`flex items-center gap-1 rounded-lg px-4 py-2 text-[0.85rem] transition-colors hover:bg-ink/5 ${isActive(l.href) ? "bg-ink/5 text-violet-700 font-semibold" : "text-ink"}`}
+                className={`flex items-center gap-1 rounded-lg px-4 py-1.5 text-[0.85rem] transition-colors hover:bg-ink/5 ${isActive(l.href) ? "bg-ink/5 text-violet-700 font-semibold" : "text-ink"}`}
               >
                 {l.label}
                 {l.children?.length > 0 && <FiChevronDown className="h-3.5 w-3.5 transition-transform group-hover:rotate-180" />}
@@ -95,10 +95,10 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/check-warranty" className={`hidden sm:inline-flex lg:hidden xl:inline-flex whitespace-nowrap rounded-lg px-3 py-2.5 text-[0.85rem] text-ink hover:text-violet-700 ${chip}`}>
+          <Link href="/check-warranty" className={`hidden sm:inline-flex lg:hidden xl:inline-flex whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.85rem] text-ink hover:text-violet-700 ${chip}`}>
             Check warranty
           </Link>
-          <Link href="/contact" className="hidden sm:inline-flex whitespace-nowrap rounded-lg bg-ink px-5 py-2.5 text-[0.85rem] text-white transition-colors hover:bg-violet-600">
+          <Link href="/get-started" className="hidden sm:inline-flex whitespace-nowrap rounded-lg bg-ink px-5 py-2 text-[0.85rem] text-white transition-colors hover:bg-violet-600">
             Get free quote
           </Link>
           <button
@@ -106,7 +106,7 @@ const Navbar = () => {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className={`lg:hidden flex h-10 w-10 items-center justify-center rounded-lg text-ink ${scrolled ? "bg-white shadow-md shadow-ink/10" : "bg-panel"}`}
+            className={`lg:hidden flex h-9 w-9 items-center justify-center rounded-lg text-ink ${scrolled ? "bg-white shadow-md shadow-ink/10" : "bg-panel"}`}
           >
             {menuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
           </button>
@@ -126,7 +126,7 @@ const Navbar = () => {
           ))}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Link href="/check-warranty" className="rounded-lg bg-panel px-4 py-3 text-center text-sm text-ink">Check warranty</Link>
-            <Link href="/contact" className="rounded-lg bg-ink px-4 py-3 text-center text-sm text-white">Get free quote</Link>
+            <Link href="/get-started" className="rounded-lg bg-ink px-4 py-3 text-center text-sm text-white">Get free quote</Link>
           </div>
         </div>
       )}

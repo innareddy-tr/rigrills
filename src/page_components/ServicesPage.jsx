@@ -17,7 +17,7 @@ const ServicesPage = ({services}) => {
           eyebrow="Services"
           title="Protection for every balcony and window"
           subtitle="Invisible grills, bird nets, safety nets and ceiling cloth hangers, fitted to your space."
-          primaryCta={{ label: 'Get a Quote', href: '/contact' }}
+          primaryCta={{ label: 'Get a Quote', href: '/get-started' }}
           secondaryCta={{ label: 'View Projects', href: '/projects' }}
           mediaNote="Installation or hero image placeholder"
           mediaSrc='/images/site/services-hero.png'

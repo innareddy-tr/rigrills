@@ -65,6 +65,12 @@ export default async function sitemap() {
             priority: 0.7,
         },
         {
+            url: `${baseUrl}/get-started`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        {
             url: `${baseUrl}/check-warranty`,
             lastModified: new Date(),
             changeFrequency: 'monthly',

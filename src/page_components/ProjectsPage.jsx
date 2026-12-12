@@ -56,7 +56,7 @@ const ProjectsPage = ({ projectsData = [] }) => {
             eyebrow="Our Work"
             title="Work we have installed"
             subtitle="Browse through our portfolio showcasing precision, durability, and modern design."
-            primaryCta={{ label: 'Get a Quote', href: '/contact' }}
+            primaryCta={{ label: 'Get a Quote', href: '/get-started' }}
             secondaryCta={{ label: 'View Services', href: '/services' }}
             mediaNote="Portfolio highlight image placeholder"
             mediaSrc="/images/site/projects-hero.png"

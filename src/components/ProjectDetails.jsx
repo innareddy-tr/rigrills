@@ -25,7 +25,7 @@ const ProjectDetails = ({ project }) => {
             <h1 className="mt-4 text-4xl leading-[1.04] text-ink sm:text-5xl lg:text-6xl">{project.name}</h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-ink/65">{project.description}</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="rounded-lg bg-violet-600 px-7 py-3.5 text-sm text-white transition-colors hover:bg-violet-700">Get a free quote</Link>
+              <Link href="/get-started" className="rounded-lg bg-violet-600 px-7 py-3.5 text-sm text-white transition-colors hover:bg-violet-700">Get a free quote</Link>
               <Link href="/projects" className="rounded-lg border border-ink/10 bg-white px-7 py-3.5 text-sm text-ink transition-colors hover:border-ink/40">All projects</Link>
             </div>
           </div>

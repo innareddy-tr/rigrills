@@ -288,3 +288,72 @@ html body:has(.site-header),
 body:has(.site-header) .tiptap.ProseMirror {
   font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* ---------- Hero balcony background ---------- */
+.steel-track {
+  background: linear-gradient(to bottom, #e9ebf3, #9aa0b8 55%, #c9cddd);
+  box-shadow: 0 2px 6px rgb(11 11 13 / 0.12);
+}
+/* Cables drop into place once, as if being fitted. */
+.cable {
+  transform-origin: top;
+  animation: cable-fit 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cable-fit {
+  from { transform: scaleY(0); }
+}
+.cable-glint {
+  top: -15%;
+  background: linear-gradient(to bottom, transparent, #fff, transparent);
+  animation: cable-glint 5.5s ease-in-out infinite;
+}
+@keyframes cable-glint {
+  0% { top: -15%; }
+  60%, 100% { top: 115%; }
+}
+.cloud {
+  animation: cloud-drift 28s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift {
+  to { translate: 9vw 0; }
+}
+.sun-glow {
+  animation: sun-pulse 9s ease-in-out infinite;
+}
+@keyframes sun-pulse {
+  50% { scale: 1.18; opacity: 0.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cable, .cloud, .sun-glow { animation: none; }
+  .cable-glint { display: none; }
+}
+
+/* ---------- Hero birds ---------- */
+/* The full-width row slides across, so the bird starts and ends just off screen. */
+.bird-cross {
+  animation: bird-cross linear infinite;
+}
+@keyframes bird-cross {
+  from { translate: -18rem 0; }
+  to { translate: 105% 0; }
+}
+.bird-bob {
+  animation: bird-bob 2.8s ease-in-out infinite;
+}
+@keyframes bird-bob {
+  0%, 100% { translate: 0 -10px; rotate: -4deg; }
+  50% { translate: 0 12px; rotate: 3deg; }
+}
+/* 14 wing-beat frames side by side in one image. */
+.bird-flap {
+  aspect-ratio: 360 / 319;
+  background: url("/images/birds/roller-flap.webp") 0 0 / 1400% 100% no-repeat;
+  animation: bird-flap 1.1s steps(14, jump-none) infinite;
+}
+@keyframes bird-flap {
+  to { background-position-x: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird-bob, .bird-flap { animation: none; }
+  .bird-cross { animation-play-state: paused; }
+}

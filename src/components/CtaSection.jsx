@@ -17,7 +17,7 @@ const CtaSection = () => {
               Book a free site visit. We measure your balcony and give you a clear, written quote.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="rounded-lg bg-white px-6 py-3 text-sm text-ink transition-colors hover:bg-sun">
+              <Link href="/get-started" className="rounded-lg bg-white px-6 py-3 text-sm text-ink transition-colors hover:bg-sun">
                 Book free site visit
               </Link>
               <Link href="/projects" className="rounded-lg border border-white/60 px-6 py-3 text-sm text-white transition-colors hover:bg-white/15">
