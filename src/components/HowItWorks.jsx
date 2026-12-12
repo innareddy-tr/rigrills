@@ -14,7 +14,7 @@ const CustomNode = ({ data }) => {
         <Handle
           type="target"
           position={data.targetHandle}
-          className="!bg-teal-600 !w-4 !h-4 !border-4 !border-white"
+          className="!bg-violet-600 !w-4 !h-4 !border-4 !border-white"
         />
       )}
 
@@ -22,10 +22,10 @@ const CustomNode = ({ data }) => {
         <Icon size={36} strokeWidth={1.5} />
       </div>
 
-      <h3 className="font-extrabold text-2xl text-gray-900 mb-3 tracking-tight">{data.title}</h3>
-      <p className="text-[20px] text-wrap text-gray-600 leading-relaxed font-medium">{data.description}</p>
+      <h3 className="font-extrabold text-2xl text-zinc-900 mb-3 tracking-tight">{data.title}</h3>
+      <p className="text-[20px] text-wrap text-zinc-600 leading-relaxed font-medium">{data.description}</p>
 
-      <div className="absolute -top-6 -right-6 w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg border-4 border-white transform rotate-12 group-hover:rotate-0 transition-transform duration-300">
+      <div className="absolute -top-6 -right-6 w-14 h-14 bg-gradient-to-br from-violet-500 to-violet-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg border-4 border-white transform rotate-12 group-hover:rotate-0 transition-transform duration-300">
         {data.id}
       </div>
 
@@ -34,7 +34,7 @@ const CustomNode = ({ data }) => {
         <Handle
           type="source"
           position={data.sourceHandle}
-          className="!bg-teal-600 !w-4 !h-4 !border-4 !border-white"
+          className="!bg-violet-600 !w-4 !h-4 !border-4 !border-white"
         />
       )}
     </div>
@@ -50,7 +50,7 @@ const initialEdges = [
     target: '2',
     type: 'step',               // ⬅️ rectangular connector
     animated: true,
-    style: { stroke: '#0d9488', strokeWidth: 3 },
+    style: { stroke: '#5b17f0', strokeWidth: 3 },
   },
   {
     id: 'e2-3',
@@ -74,7 +74,7 @@ const initialEdges = [
     target: '5',
     type: 'step',               // ⬅️ rectangular connector
     animated: true,
-    style: { stroke: '#10b981', strokeWidth: 3 },
+    style: { stroke: '#7c3aed', strokeWidth: 3 },
   },
 ];
 
@@ -117,8 +117,8 @@ const FlowContent = () => {
           title: 'Contact & Inspection',
           description: 'Share your requirement—our team will visit and inspect your site.',
           icon: PhoneCall,
-          color: 'bg-teal-50 text-teal-600',
-          borderColor: 'border-teal-100',
+          color: 'bg-violet-50 text-violet-600',
+          borderColor: 'border-violet-100',
           sourceHandle: Position.Right, // 1. Start from right side
         },
       },
@@ -131,8 +131,8 @@ const FlowContent = () => {
           title: 'Free Quotation',
           description: 'Receive a clear, transparent estimate based on your measurements and needs.',
           icon: FileText,
-          color: 'bg-sky-50 text-sky-600',
-          borderColor: 'border-sky-100',
+          color: 'bg-violet-50 text-violet-600',
+          borderColor: 'border-violet-100',
           targetHandle: Position.Top, // 2. Receive from top
           sourceHandle: Position.Bottom, // 2. Send from bottom
         },
@@ -161,8 +161,8 @@ const FlowContent = () => {
           title: 'Professional Installation',
           description: 'Our experts install neatly, safely, and quickly—ready to use on the same day.',
           icon: ShieldCheck,
-          color: 'bg-emerald-50 text-emerald-600',
-          borderColor: 'border-emerald-100',
+          color: 'bg-violet-50 text-violet-600',
+          borderColor: 'border-violet-100',
           targetHandle: Position.Left, // 4. Receive from left
           sourceHandle: Position.Bottom, // 4. Send from bottom
         },
@@ -211,7 +211,7 @@ const FlowContent = () => {
         // Add connection line to be as rectangle
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#f0fdfa" gap={20} size={1} />
+        <Background color="#f3eefe" gap={20} size={1} />
       </ReactFlow>
       <div className="absolute inset-0 z-10 bg-transparent pointer-events-none" />
     </div>
@@ -220,12 +220,12 @@ const FlowContent = () => {
 
 const HowItWorks = () => {
   return (
-    <section className="py-20 bg-gray-50 relative border bg-white">
+    <section className="py-20 bg-zinc-50 relative border bg-white">
       <div className="text-center max-w-3xl mx-auto mb-10 px-4 ">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-teal-800 tracking-tight mb-4">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight mb-4">
           How It Works
         </h2>
-        <p className="text-lg text-gray-600">
+        <p className="text-lg text-zinc-600">
           Our Simple 5-Step Installation Process
         </p>
       </div>

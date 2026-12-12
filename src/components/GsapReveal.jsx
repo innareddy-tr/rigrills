@@ -1,59 +1,11 @@
-"use client"
-import React, { useRef, useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger"; // ✅ Correct import
+"use client";
+import React from "react";
+import Reveal from "@/components/Reveal";
 
-// Register once
-if (typeof window !== "undefined" && !gsap.core.globals().ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const GsapReveal = ({
-  children,
-  delay = 0,
-  y = 40,
-  duration = 0.7,
-  triggerOnView = false,
-  once = true,
-}) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-
-    if (triggerOnView) {
-      gsap.fromTo(
-        ref.current,
-        { autoAlpha: 0, y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration,
-          ease: "power2.out",
-          delay,
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 85%",
-
-            toggleActions: "play none none reverse",
-            once,
-          },
-        }
-      );
-    } else {
-      gsap.fromTo(
-        ref.current,
-        { autoAlpha: 0, y },
-        { autoAlpha: 1, y: 0, duration, ease: "power2.out", delay }
-      );
-    }
-  }, [triggerOnView, delay, y, duration, once]);
-
-  return (
-    <div ref={ref} style={{ opacity: 0 }}>
-      {children}
-    </div>
-  );
-};
+// Kept so existing pages don't change. It reveals on scroll without GSAP, so
+// content can't get stuck invisible if animation frames are throttled.
+const GsapReveal = ({ children, delay = 0 }) => (
+  <Reveal delay={Math.min(delay, 0.3) * 1000}>{children}</Reveal>
+);
 
 export default GsapReveal;

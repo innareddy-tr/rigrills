@@ -52,3 +52,4 @@ texts.txt
 
 # Ignore local docs / temp files
 ignore/
+!.env.example

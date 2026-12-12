@@ -84,14 +84,14 @@ const WarrantyCheckPage = () => {
 
 
     return (
-        <div className="min-h-screen bg-gray-50 p-4 md:p-8 font-sans">
+        <div className="min-h-[70vh] bg-paper p-4 md:p-8 font-sans">
             <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-8">
-                    <h1 className="text-3xl font-bold text-teal-800 mb-2">Warranty Check</h1>
-                    <p className="text-gray-600">Enter your registered phone number to view your warranties.</p>
+                    <h1 className="text-4xl sm:text-5xl text-ink mb-3">Check your warranty</h1>
+                    <p className="text-zinc-600">Enter your registered phone number to view your warranties.</p>
                 </div>
 
-                <Card className="mb-8 shadow-md border-teal-100">
+                <Card className="mb-8 rounded-3xl border-0 bg-panel shadow-none">
                     <CardContent className="pt-6">
                         <form onSubmit={handleSearch} className="flex gap-2">
                             <Input
@@ -101,7 +101,7 @@ const WarrantyCheckPage = () => {
                                 onChange={(e) => setPhone(e.target.value)}
                                 className="flex-1"
                             />
-                            <Button type="submit" disabled={loading} className="bg-teal-600 hover:bg-teal-700 text-white">
+                            <Button type="submit" disabled={loading} className="bg-violet-600 hover:bg-violet-700 text-white">
                                 {loading ? <Loader2 className="animate-spin" /> : <Search size={18} />}
                                 <span className="ml-2 hidden sm:inline">Search</span>
                             </Button>
@@ -112,50 +112,50 @@ const WarrantyCheckPage = () => {
                 {orders && (
                     <div className="space-y-4">
                         {orders.length === 0 && !loading && (
-                            <div className="text-center py-8 text-gray-500">
+                            <div className="text-center py-8 text-zinc-500">
                                 No orders found. Please check the number and try again.
                             </div>
                         )}
 
                         {orders.map((order) => (
-                            <Card key={order.id} className="overflow-hidden border-l-4 border-l-teal-500 shadow-sm">
+                            <Card key={order.id} className="overflow-hidden border-l-4 border-l-violet-500 shadow-sm">
                                 <div
-                                    className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 transition-colors"
+                                    className="p-4 flex items-center justify-between cursor-pointer hover:bg-zinc-50 transition-colors"
                                     onClick={() => toggleOrder(order.id)}
                                 >
                                     <div>
-                                        <h3 className="font-semibold text-gray-800">Order #{order.orderNo}</h3>
-                                        <p className="text-sm text-gray-500">
+                                        <h3 className="font-semibold text-zinc-800">Order #{order.orderNo}</h3>
+                                        <p className="text-sm text-zinc-500">
                                             Installed: {order.installDate ? format(new Date(order.installDate), "PPP") : "N/A"}
                                         </p>
                                     </div>
-                                    <div className="text-teal-600">
+                                    <div className="text-violet-600">
                                         {expandedOrder === order.id ? <ChevronUp /> : <ChevronDown />}
                                     </div>
                                 </div>
 
                                 {expandedOrder === order.id && (
-                                    <div className="bg-gray-50 p-4 border-t border-gray-100">
+                                    <div className="bg-zinc-50 p-4 border-t border-zinc-100">
                                         <div className="space-y-6">
                                             {order.orderItems.map((item, index) => {
                                                 const hasWarranty = item.warranty && Object.keys(item.warranty).length > 0;
                                                 if (!hasWarranty) return null;
 
                                                 return (
-                                                    <div key={item.id} className="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                                                    <div key={item.id} className="bg-white p-6 rounded-lg shadow-sm border border-zinc-200">
                                                         <div className="flex justify-between items-start mb-4">
                                                             <div>
-                                                                <h4 className="font-bold text-lg text-teal-800">
+                                                                <h4 className="font-bold text-lg text-violet-800">
                                                                     {item.service.title}
-                                                                    {item.subService && <span className="text-teal-600"> - {item.subService.title}</span>}
+                                                                    {item.subService && <span className="text-violet-600"> - {item.subService.title}</span>}
                                                                 </h4>
-                                                                <p className="text-sm text-gray-500">Quantity: {item.quantity}</p>
+                                                                <p className="text-sm text-zinc-500">Quantity: {item.quantity}</p>
                                                             </div>
                                                             <Button
                                                                 variant="outline"
                                                                 size="sm"
                                                                 onClick={() => downloadCertificate(item, order.customer.name, order)}
-                                                                className="text-teal-700 border-teal-200 hover:bg-teal-50 hover:cursor-pointer"
+                                                                className="text-violet-700 border-violet-200 hover:bg-violet-50 hover:cursor-pointer"
                                                             >
                                                                 <Download size={16} className="mr-2" />
                                                                 Download PDF
@@ -180,7 +180,7 @@ const WarrantyCheckPage = () => {
                                             })}
 
                                             {order.orderItems.every(item => !item.warranty || Object.keys(item.warranty).length === 0) && (
-                                                <div className="text-center text-gray-500 italic">No warranty information available for items in this order.</div>
+                                                <div className="text-center text-zinc-500 italic">No warranty information available for items in this order.</div>
                                             )}
                                         </div>
                                     </div>

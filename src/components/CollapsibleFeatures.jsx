@@ -58,19 +58,19 @@ const CollapsibleFeatures = () => {
       {features.map((feature, idx) => (
         <div
           key={idx}
-          className="border-b border-teal-800  overflow-hidden hover:shadow-md transition-shadow duration-300"
+          className="border-b border-violet-800  overflow-hidden hover:shadow-md transition-shadow duration-300"
         >
           <dt
-            className="flex justify-between items-center p-3 cursor-pointer bg-white hover:bg-teal-50 transition-colors duration-200"
+            className="flex justify-between items-center p-3 cursor-pointer bg-white hover:bg-violet-50 transition-colors duration-200"
             onClick={() => toggle(idx)}
           >
-            <span className="font-medium text-teal-700">{feature.title}</span>
-            <span className="text-teal-700">
+            <span className="font-medium text-violet-700">{feature.title}</span>
+            <span className="text-violet-700">
               {openIndex === idx ? <FiMinus size={20} /> : <FiPlus size={20} />}
             </span>
           </dt>
-          <dd className="bg-gray-50 overflow-hidden h-0 opacity-0" ref={(el) => (contentRefs.current[idx] = el)}>
-            <div className="p-2 pt-0 text-gray-600 text-sm sm:text-base">
+          <dd className="bg-zinc-50 overflow-hidden h-0 opacity-0" ref={(el) => (contentRefs.current[idx] = el)}>
+            <div className="p-2 pt-0 text-zinc-600 text-sm sm:text-base">
               {feature.desc}
             </div>
           </dd>

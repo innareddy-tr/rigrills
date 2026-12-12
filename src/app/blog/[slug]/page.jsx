@@ -37,7 +37,7 @@ export default async function BlogSlugPage({ params }) {
 
   if (!blog) {
     return (
-      <div className="p-20 text-center text-gray-500">
+      <div className="p-20 text-center text-zinc-500">
         Blog not found
       </div>
     );

@@ -8,9 +8,6 @@ const nextConfig = {
       },
     ],
   },
-  experimental: {
-    serverComponents: true,
-  },
 };
 
 export default nextConfig;

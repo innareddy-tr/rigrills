@@ -8,9 +8,9 @@ const AboutUs = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:items-center">
           <div>
-            <h2 className="text-3xl text-teal-700 sm:text-4xl font-semibold tracking-tight">About Us</h2>
-            <p className="mt-4 text-base leading-relaxed text-gray-700">
-              <span className="font-semibold text-teal-700">Reddy Anti Bird Solutions</span> specializes in modern balcony safety and bird control for residential and commercial properties. With expertise in anti-bird nets, safety nets, invisible grills, and ceiling hangers, we deliver <span className="font-semibold text-teal-700">durable, professional solutions</span> backed by quality materials, expert installation, and reliable customer support.
+            <h2 className="text-3xl text-zinc-900 sm:text-4xl font-semibold tracking-tight">About Us</h2>
+            <p className="mt-4 text-base leading-relaxed text-zinc-700">
+              <span className="font-semibold text-violet-700">Reddy Anti Bird Solutions</span> specializes in modern balcony safety and bird control for residential and commercial properties. With expertise in anti-bird nets, safety nets, invisible grills, and ceiling hangers, we deliver <span className="font-semibold text-violet-700">durable, professional solutions</span> backed by quality materials, expert installation, and reliable customer support.
             </p>
 
             <CollapsibleFeatures />
@@ -20,18 +20,18 @@ const AboutUs = () => {
           <div className="relative w-full group p-[1rem] ">
             {/* Main base image */}
             <Image
-              src="https://images.reddyantibirdsolutions.com/images/aboutpage/s1.png"
+              src="/images/site/about-installers.png"
               alt="Invisible Grill Main"
               width={500}
               height={300}
               fetchPriority="high"
-              className="w-full aspect-[4/3] rounded-2xl border border-gray-200 shadow-2xl shadow-teal-100/40 object-cover transition-transform duration-500 "
+              className="w-full aspect-[4/3] rounded-2xl border border-zinc-200 shadow-2xl shadow-violet-100/40 object-cover transition-transform duration-500 "
             />
 
             {/* Overlay image — smaller and neat */}
             <div className="absolute -top-2 -left-2 md:-top-12 md:-left-12 w-2/6 sm:w-1/4 lg:w-1/3 rounded-xl overflow-hidden border-4 border-white transition-transform duration-500">
               <Image
-                src="https://images.reddyantibirdsolutions.com/images/aboutpage/s2.png"
+                src="/images/site/about-cable-detail.png"
                 alt="Close-up Invisible Grill Detail"
                 width={500}
                 height={400}

@@ -7,7 +7,7 @@ const PhoneButton = () => {
               <Link
                 href="tel:+919676282296" // change to your actual number
                 aria-label="Call Us"
-                className="bg-sky-600 hover:bg-sky-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center"
+                className="bg-violet-600 hover:bg-violet-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center"
               >
               <svg
               xmlns="http://www.w3.org/2000/svg"

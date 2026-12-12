@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react';
-import { FaInstagram, FaWhatsapp, FaLinkedinIn } from 'react-icons/fa'; // Importing social icons from react-icons
+import { SocialRow } from '@/components/SocialLinks';
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, CITIES } from '@/lib/contact';
 
 
 const ContactUs = () => {
@@ -58,140 +59,63 @@ const ContactUs = () => {
     }
   };
 
+  const field =
+    'mt-1.5 w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-violet-600 transition-shadow';
+
   return (
-    <section id="contact" className="rounded-4xl shadow py-16 lg:py-24 bg-gradient-to-r from-teal-50 to-sky-50">
+    <section id="contact" className="bg-paper py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col-reverse md:flex-row gap-8">
-         
-        {/* Left Section - Contact Info & Service Areas */}
-          <div className="space-y-8">
-            {/* Contact Info Card */}
-            <div className="rounded-2xl bg-white  p-6 border border-gray-200">
-              <h4 className="text-lg font-semibold text-teal-700">Contact Info</h4>
-              <p className="mt-2 text-sm text-gray-600">+91 9676282296</p>
-              <p className="text-sm text-gray-600">reddyantibirdsolutions@gmai.com </p>
-            </div>
-
-            {/* Service Areas Card */}
-            <div className="rounded-2xl bg-white  p-6 border border-gray-200">
-              <h4 className="text-lg font-semibold text-teal-700">Service Areas</h4>
-              <p className="mt-2 text-sm text-gray-600">Bengaluru · Hyderabad · Mumbai · Pune · Chennai</p>
-            </div>
-
-            {/* Social Links Card */}
-            <div className="rounded-2xl bg-white  p-6 border border-gray-200">
-              <h4 className="text-lg font-semibold text-teal-700">Connect with Us</h4>
-              <div className="mt-3 space-x-4 flex">
-                <a
-                  href="https://wa.me/+919676282296"
-                  className="text-teal-700 hover:text-teal-800 transition-colors"
-                  aria-label="Chat with us on WhatsApp"
-                >
-                  <FaWhatsapp className='h-5 w-5'/>
-                </a>
-                <a
-                  href="https://www.instagram.com/invisiblegrills/"
-                  className="text-teal-700 hover:text-teal-800 transition-colors"
-                  aria-label="Follow us on Instagram"
-                >
-                  <FaInstagram className='h-5 w-5'/>
-
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/invisiblegrills/"
-                  className="text-teal-700 hover:text-teal-800 transition-colors"
-                  aria-label="Follow us on LinkedIn"
-                >
-                  <FaLinkedinIn className='h-5 w-5'/>
-                </a>
-              </div>
-            </div>
-          </div>
-        {/* Right Section - Form */}
-          <div className="space-y-8">
-            <h3 className="text-3xl sm:text-4xl font-semibold text-teal-700">Request a Free Site Visit</h3>
-            <p className="text-lg text-gray-600">
-              Share your details, and our team will get back to you with a personalized quote.
+        <div className="grid gap-4 lg:grid-cols-[2fr_3fr]">
+          <div className="flex flex-col rounded-3xl bg-violet-600 p-7 text-white sm:p-9">
+            <h2 className="text-4xl leading-[1.05] sm:text-5xl">Request a free site visit</h2>
+            <p className="mt-4 text-sm text-white/80">
+              Share your details and our team will get back to you with a quote for your space.
             </p>
-
-            <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-              {/* Name Field */}
-              <div className="sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700">Full Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
-                  placeholder="MS Dhoni"
-                  value={form.name}
-                  onChange={handleChange}
-                  required
-                  disabled={loading}
-                />
+            <dl className="mt-10 space-y-5 text-sm">
+              <div>
+                <dt className="text-white/60">Phone</dt>
+                <dd className="mt-1 text-2xl"><a href={PHONE_HREF}>{PHONE_DISPLAY}</a></dd>
               </div>
-
-              {/* Phone Field */}
-              <div className="sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700">Phone Number</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
-                  placeholder="+91 9676282296"
-                  value={form.phone}
-                  onChange={handleChange}
-                  required
-                  disabled={loading}
-                />
+              <div>
+                <dt className="text-white/60">Email</dt>
+                <dd className="mt-1 break-all"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
               </div>
-
-              {/* City Field */}
-              <div className="sm:col-span-1">
-                <label className="block text-sm font-medium text-gray-700">City</label>
-                <input
-                  type="text"
-                  name="city"
-                  className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
-                  placeholder="Chennai"
-                  value={form.city}
-                  onChange={handleChange}
-                  disabled={loading}
-                />
+              <div>
+                <dt className="text-white/60">Service areas</dt>
+                <dd className="mt-1">{CITIES.join(' · ')}</dd>
               </div>
+            </dl>
+            <SocialRow className="mt-auto pt-10" />
+          </div>
 
-              {/* Message Field */}
+          <div className="rounded-3xl bg-panel p-7 sm:p-9">
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <label className="block text-sm text-ink/70">
+                Full name
+                <input type="text" name="name" className={field} placeholder="Your name" value={form.name} onChange={handleChange} required disabled={loading} />
+              </label>
+              <label className="block text-sm text-ink/70">
+                Phone number
+                <input type="tel" name="phone" className={field} placeholder="10-digit mobile number" value={form.phone} onChange={handleChange} required disabled={loading} />
+              </label>
+              <label className="block text-sm text-ink/70 sm:col-span-2">
+                City
+                <input type="text" name="city" className={field} placeholder="Hyderabad" value={form.city} onChange={handleChange} disabled={loading} />
+              </label>
+              <label className="block text-sm text-ink/70 sm:col-span-2">
+                Message
+                <textarea rows={5} name="message" className={field} placeholder="Tell us about your balcony or window size and what you need" value={form.message} onChange={handleChange} disabled={loading} />
+              </label>
               <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-gray-700">Message</label>
-                <textarea
-                  rows={4}
-                  name="message"
-                  className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
-                  placeholder="Tell us about your balcony/window size or requirements..."
-                  value={form.message}
-                  onChange={handleChange}
-                  disabled={loading}
-                />
-              </div>
-
-              {/* Submit Button */}
-              <div className="sm:col-span-2">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="inline-flex w-full sm:w-auto justify-center rounded-lg bg-teal-700 px-6 py-3 text-sm font-medium text-white hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Sending...' : 'Submit Request'}
+                <button type="submit" disabled={loading} className="w-full rounded-lg bg-ink px-7 py-3.5 text-sm text-white transition-colors hover:bg-violet-600 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto">
+                  {loading ? 'Sending...' : 'Submit request'}
                 </button>
               </div>
             </form>
             {status.message && (
-              <div className={`text-sm ${status.type === 'success' ? 'text-teal-700' : 'text-red-600'}`}>
-                {status.message}
-              </div>
+              <p className={`mt-4 text-sm ${status.type === 'error' ? 'text-red-600' : 'text-violet-700'}`}>{status.message}</p>
             )}
           </div>
-
-          
         </div>
       </div>
     </section>

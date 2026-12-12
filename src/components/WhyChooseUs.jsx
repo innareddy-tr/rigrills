@@ -1,165 +1,85 @@
 import React from "react";
-import { FiEye, FiShield, FiStar } from "react-icons/fi";
-import Image from "next/image";
+import { FiCheck, FiX } from "react-icons/fi";
+import Reveal from "@/components/Reveal";
+
+const others = [
+  "Generic designs that block the view",
+  "Limited material and spacing options",
+  "Inconsistent finishing and alignment",
+  "Higher maintenance over time",
+  "One standard solution for every home",
+];
+
+const ours = [
+  "Clean, minimal designs that keep the view",
+  "Engineered materials with precise spacing",
+  "Professional installation and finish",
+  "Low maintenance, long-term reliability",
+  "Grills, windows, nets, hangers and sports nets",
+];
+
+const benefits = [
+  ["High-quality materials", "UV-protected, weather-resistant materials made to last."],
+  ["Skilled installers", "An experienced team that cares about precision on every job."],
+  ["Made to your site", "Measured and planned around your space and needs."],
+  ["Low maintenance", "Durable products that need very little upkeep."],
+  ["Transparent pricing", "Clear written quotations with no hidden costs."],
+  ["Support after fitting", "Prompt service and dependable after-installation help."],
+];
 
 const WhyChooseUs = () => {
   return (
-    <section
-      id="why"
-      className="relative py-20 bg-gradient-to-b from-white to-teal-50 overflow-hidden"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-4xl sm:text-5xl font-bold text-teal-700 tracking-tight">
-            Why <span className="text-gray-900">Choose Us?</span>
+    <section id="why" className="bg-paper py-16 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <h2 className="text-center text-4xl leading-[1.05] text-ink sm:text-5xl">
+            Why people
+            <br />
+            choose us
           </h2>
-          <p className="mt-4 text-gray-600 text-lg">
-            Leading experts in invisible grills, aluminium windows, safety nets, and home solutions — delivering safety, elegance, and clarity without compromise.
-          </p>
+        </Reveal>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <Reveal className="h-full">
+            <div className="h-full rounded-3xl bg-panel p-7">
+              <h3 className="text-2xl text-ink/60">Typical installers</h3>
+              <ul className="mt-6 space-y-4">
+                {others.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm text-ink/60">
+                    <FiX className="mt-0.5 h-5 w-5 shrink-0" /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+          <Reveal className="h-full" delay={120}>
+            <div className="h-full rounded-3xl bg-violet-600 p-7 text-white">
+              <h3 className="text-2xl">Reddy Anti Bird Solutions</h3>
+              <ul className="mt-6 space-y-4">
+                {ours.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
+                      <FiCheck className="h-3.5 w-3.5" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Others vs RIG - Focus on Invisible Grills */}
-        <div className="mt-16 flex flex-col lg:flex-row items-center justify-center gap-6">
-
-          {/* Others */}
-          <div className="flex-1 w-full max-w-md rounded-2xl bg-white border border-gray-200 p-8 shadow-sm hover:shadow-md transition-all">
-            <h3 className="text-xl font-semibold text-gray-900 text-center">
-              Others
-            </h3>
-            <p className="text-center text-[10px] text-gray-500 mt-1">
-              Conventional providers
-            </p>
-
-            <ul className="mt-6 space-y-3 text-gray-600 text-sm list-disc list-inside">
-              <li>Generic designs with visual obstruction</li>
-              <li>Limited material and spacing options</li>
-              <li>Inconsistent finishing and alignment</li>
-              <li>Higher maintenance over time</li>
-              <li>Limited product range and expertise</li>
-              <li>Standard solutions without customization</li>
-            </ul>
-          </div>
-
-          {/* VS */}
-          <div className="relative flex items-center justify-center">
-            <span className="text-3xl font-bold text-teal-700 bg-white rounded-full px-4 py-2 shadow-lg border border-teal-200 z-10">
-              VS
-            </span>
-            <div className="absolute w-px h-24 bg-gradient-to-b from-teal-200 via-teal-400 to-teal-200 hidden lg:block"></div>
-          </div>
-
-          {/* RIG */}
-          <div className="flex-1 w-full max-w-md rounded-2xl bg-gradient-to-br from-teal-800 to-teal-500 text-white px-8 py-6 shadow-xl hover:shadow-2xl transition-all transform lg:-translate-y-2 metallic-shine relative">
-            {/* Metallic shine overlay */}
-            <div className="metallic-shine-overlay"></div>
-            <div className="flex flex-col items-center justify-center relative z-10">
-              <div className="bg-white backdrop-blur-sm rounded-lg max-h-14 flex justify-center items-center p-2">
-                <Image
-                  src="/logo_c.png"
-                  alt="Reddy Anti Bird Solutions"
-                  width={200}
-                  height={200}
-                  className="h-12 w-auto object-contain"
-                  priority
-                />
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map(([title, text], i) => (
+            <Reveal key={title} delay={(i % 3) * 90} className="h-full">
+              <div className="h-full rounded-3xl bg-panel p-6">
+                <h3 className="text-xl text-ink">{title}</h3>
+                <p className="mt-2 text-sm text-ink/60">{text}</p>
               </div>
-              <p className="text-center text-[10px] text-teal-100 mt-1">
-                Experts in invisible grills, windows, nets, hangers & sports nets
-              </p>
-            </div>
-
-            <ul className="mt-6 space-y-3 text-sm list-disc list-inside relative z-10">
-              <li>Clean, minimal designs that preserve views</li>
-              <li>Engineered materials with precise spacing</li>
-              <li>Professional installation and finish</li>
-              <li>Low maintenance, long-term reliability</li>
-              <li>Complete range: invisible grills, windows, nets, hangers & sports nets</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Brand Benefits */}
-        <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiShield className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                High-Quality Materials
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              UV-protected, weather-resistant materials designed for long-lasting performance in all conditions.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiStar className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Skilled Installation Team
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              Experienced and professional installation team ensuring precision and quality in every project.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiEye className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Customized Solutions
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              Tailored solutions based on specific site requirements and customer needs.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiShield className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Long-Lasting & Low-Maintenance
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              Durable products designed for minimal maintenance and maximum longevity.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiStar className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Affordable & Transparent Pricing
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              Competitive pricing with clear, transparent quotations—no hidden costs.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-xl border border-teal-100 p-6 shadow-sm hover:shadow-lg transition-all">
-            <div className="flex items-center gap-3 mb-3">
-              <FiEye className="text-teal-600 w-6 h-6" />
-              <h4 className="font-semibold text-teal-700">
-                Timely & Reliable Support
-              </h4>
-            </div>
-            <p className="text-gray-600 text-sm">
-              Prompt service delivery and dependable after-installation support for complete peace of mind.
-            </p>
-          </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-
-      {/* Background accents */}
-      <div className="absolute -top-24 -right-32 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-100/40 rounded-full blur-3xl"></div>
     </section>
   );
 };

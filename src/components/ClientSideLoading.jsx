@@ -112,7 +112,7 @@ export default function ClientSideLoading() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 bg-teal-600 z-[9999] flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 bg-violet-600 z-[9999] flex items-center justify-center overflow-hidden"
     >
       {/* LOGO */}
       <div

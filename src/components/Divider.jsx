@@ -5,7 +5,7 @@ const Divider = ({ className = "", md = true, vertical = false }) => {
   return (
     <hr
       className={`
-        border-gray-300
+        border-zinc-300
         w-[90%]
         border-t 
         ${md ? "mx-6" : "my-2"} 

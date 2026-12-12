@@ -6,6 +6,7 @@ import CtaSection from '@/components/CtaSection'
 import Link from 'next/link'
 import GsapReveal from '@/components/GsapReveal'
 import Image from 'next/image'
+import SafeImage from "@/components/SafeImage";
 
 const ProjectsPage = ({ projectsData = [] }) => {
   // Categories
@@ -51,21 +52,19 @@ const ProjectsPage = ({ projectsData = [] }) => {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <main className="flex-1">
-        <GsapReveal delay={0.05}>
           <CommonHero
             eyebrow="Our Work"
-            title="Explore Our Recent Invisible Grill Installations"
+            title="Work we have installed"
             subtitle="Browse through our portfolio showcasing precision, durability, and modern design."
             primaryCta={{ label: 'Get a Quote', href: '/contact' }}
             secondaryCta={{ label: 'View Services', href: '/services' }}
             mediaNote="Portfolio highlight image placeholder"
-            mediaSrc="/images/projectspage/hero.png"
+            mediaSrc="/images/site/projects-hero.png"
           />
-        </GsapReveal>
 
         {/* Filters Section */}
         <GsapReveal triggerOnView>
-          <section className="py-8 lg:py-10 bg-gray-50 border-t border-b border-gray-100">
+          <section className="py-12 bg-paper">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {/* Category Filter */}
               <div className="flex flex-wrap gap-3">
@@ -75,8 +74,8 @@ const ProjectsPage = ({ projectsData = [] }) => {
                     onClick={() => setActiveCategory(cat)}
                     className={`rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 ${
                       activeCategory === cat
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                        : 'bg-white text-gray-700 border-gray-200 hover:border-teal-300 hover:text-teal-700'
+                        ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
+                        : 'bg-white text-zinc-700 border-zinc-200 hover:border-violet-300 hover:text-violet-700'
                     }`}
                   >
                     {cat === 'all' ? 'All Categories' : cat}
@@ -92,8 +91,8 @@ const ProjectsPage = ({ projectsData = [] }) => {
                     onClick={() => setActiveServiceType(type)}
                     className={`rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 ${
                       activeServiceType === type
-                        ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                        : 'bg-white text-gray-700 border-gray-200 hover:border-teal-300 hover:text-teal-700'
+                        ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
+                        : 'bg-white text-zinc-700 border-zinc-200 hover:border-violet-300 hover:text-violet-700'
                     }`}
                   >
                     {type === 'all' ? 'All Services' : type}
@@ -103,28 +102,24 @@ const ProjectsPage = ({ projectsData = [] }) => {
             </div>
           </section>
         </GsapReveal>
-<div className="max-w-6xl mx-auto bg-gray-50 flex gap-4 justify-center items-center px-4">
-<div className='w-full h-0.5 bg-sky-800 '/>
-<h1 className='whitespace-nowrap text-4xl font-bold text-teal-600'>Our Projects</h1>
-<div className='w-full h-0.5 bg-sky-800'/>
-</div>
+<h2 className="px-4 pt-6 text-center text-4xl text-ink sm:text-5xl">Our projects</h2>
 
         {/* Projects Grid */}
         <GsapReveal triggerOnView>
-          <section className="py-16 lg:py-24 bg-gray-50">
+          <section className="py-16 lg:py-24 bg-paper">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredProjects.length === 0 && (
-                  <p className="text-center text-gray-500">No projects found.</p>
+                  <p className="text-center text-zinc-500">No projects found.</p>
                 )}
 {filteredProjects.map(project => (
   <div
     key={project.id}
-    className={`group relative flex flex-col rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1`}
+    className="group relative flex flex-col rounded-3xl bg-panel p-3 transition-transform duration-300 hover:-translate-y-2"
   >
     {/* Image Section */}
-    <div className="relative overflow-hidden rounded-t-xl">
-      <Image
+    <div className="relative overflow-hidden rounded-2xl">
+      <SafeImage
         src={project.imgSource}
         alt={project.title}
         width={400}
@@ -133,7 +128,7 @@ const ProjectsPage = ({ projectsData = [] }) => {
       />
       {/* Key Project Ribbon in a subtle corner */}
       {project.keyProject && (
-        <div className="absolute top-2 right-0 bg-teal-600 text-white text-xs font-semibold px-2 py-0.5 rounded-bl-md shadow-md">
+        <div className="absolute top-2 right-0 bg-violet-600 text-white text-xs font-semibold px-2 py-0.5 rounded-bl-md shadow-md">
           Key Project
         </div>
       )}
@@ -141,14 +136,14 @@ const ProjectsPage = ({ projectsData = [] }) => {
 
     {/* Content */}
     <div className="p-4 flex flex-col gap-2 justify-between h-36 max-h-40 min-h-fit">
-      <h3 className="text-md font-semibold text-gray-900 group-hover:text-teal-700 transition-colors duration-300">
+      <h3 className="text-md font-medium text-ink group-hover:text-ink transition-colors duration-300">
         {project.title}
       </h3>
-      <p className="mt-1 text-gray-600 text-sm line-clamp-2">{project.description}</p>
+      <p className="mt-1 text-zinc-600 text-sm line-clamp-2">{project.description}</p>
       <div className="mt-3 flex justify-end">
         <Link
           href={`/projects/${project.slug}`}
-          className="text-sm font-medium text-teal-700 hover:text-teal-800 transition-colors duration-300 flex items-center gap-1"
+          className="text-sm font-medium text-violet-700 hover:text-violet-800 transition-colors duration-300 flex items-center gap-1"
           aria-label={`View details for ${project.title}`}
         >
           {project.cta} <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>

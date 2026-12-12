@@ -2,6 +2,7 @@
 
 import ReadOnlyEditor from "@/components/tiptap-templates/simple/read-only-editor";
 import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import { useMemo } from "react";
 
 // ---- Convert Tiptap JSON → HTML ----
@@ -17,7 +18,7 @@ function renderTiptapContent(json) {
     if (node.type === "heading") {
       const level = node.attrs?.level || 2;
       const inner = (node.content || []).map(renderNode).join("");
-      return `<h${level} class="mt-6 mb-3 font-semibold text-gray-900">${inner}</h${level}>`;
+      return `<h${level} class="mt-6 mb-3 font-semibold text-zinc-900">${inner}</h${level}>`;
     }
 
     if (node.type === "text") {
@@ -57,21 +58,18 @@ export default function BlogDetailsPage({ blog }) {
 
   return (
     <div className="bg-white min-h-screen">
-      {/* Cover Image */}
-      <section className="relative w-full h-[50vh] overflow-hidden">
-        <Image
-          src={coverImage}
-          alt={title || "Title"}
-          fill
-          className="object-cover brightness-90"
-        />
-        <div className="absolute inset-0 bg-black/40"></div>
-
-        <div className="absolute bottom-10 left-10 text-white">
-          <h1 className="text-4xl font-bold drop-shadow">{title}</h1>
-          <p className="mt-2 text-gray-200">
+      {/* Title + cover */}
+      <section className="bg-paper pt-8 md:pt-14">
+        <div className="mx-auto max-w-4xl px-4 text-center">
+          <h1 className="text-3xl leading-[1.08] text-ink sm:text-4xl lg:text-5xl">{title}</h1>
+          <p className="mt-4 text-sm text-ink/55">
             By {author} • {new Date(createdAt).toLocaleDateString()} • {readTime || 2} min read
           </p>
+        </div>
+        <div className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] bg-panel sm:aspect-[21/9]">
+            <SafeImage src={coverImage} alt={title || "Cover image"} fill priority className="object-cover" />
+          </div>
         </div>
       </section>
 
@@ -83,7 +81,7 @@ export default function BlogDetailsPage({ blog }) {
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 rounded-full bg-teal-50 border text-teal-700 text-xs"
+                className="px-3 py-1 rounded-full bg-violet-50 border text-violet-700 text-xs"
               >
                 #{tag}
               </span>
@@ -93,7 +91,7 @@ export default function BlogDetailsPage({ blog }) {
 
         {/* Content */}
         <article
-          className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-700"
+          className="prose prose-lg max-w-none prose-headings:text-zinc-900 prose-p:text-zinc-700"
         >
         <ReadOnlyEditor content={content}/>
         </article>

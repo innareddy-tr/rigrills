@@ -5,8 +5,7 @@ import { useState, useEffect } from "react";
 import RoleBasedNavbar from "@/components/RoleBasedNavbar";
 import RoleBasedFooter from "@/components/RoleBasedFooter";
 import AdminSidebar from "@/components/AdminSidebar";
-import PhoneButton from "@/components/PhoneButton";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import { SocialDock } from "@/components/SocialLinks";
 import ClientSideLoading from "@/components/ClientSideLoading";
 import AdminSideLoading from "@/components/AdminSideLoading";
 
@@ -87,7 +86,7 @@ export default function AppLayoutClient({ children }) {
           <div
             className={`${
               sidebarOpen ? "w-60" : "w-16"
-            } fixed top-12 left-0 h-[calc(100vh-3rem)] border-r border-gray-200 bg-white transition-all duration-300 hidden md:flex`}
+            } fixed top-12 left-0 h-[calc(100vh-3rem)] border-r border-zinc-200 bg-white transition-all duration-300 hidden md:flex`}
           >
           <AdminSidebar 
   open={sidebarOpen} 
@@ -123,13 +122,7 @@ export default function AppLayoutClient({ children }) {
 
       {/* Footer */}
       <RoleBasedFooter />
-{!isAdminRoute && !pathname.includes("/login") &&(
-<>
-<PhoneButton />
-<WhatsAppButton />
-</>
-)
-}
+{!isAdminRoute && !pathname.includes("/login") && <SocialDock />}
 
     </>
   );

@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     },
 
     container: {
-        border: "2px solid #99d5d3", // teal-200
+        border: "2px solid #ddd0fc", // emerald-200
         borderRadius: 10,
         padding: 30,
     },
@@ -20,13 +20,13 @@ const styles = StyleSheet.create({
         fontSize: 28,
         marginBottom: 4,
         fontWeight: "bold",
-        color: "#0f766e", // teal-900
+        color: "#4a10c9", // emerald-900
     },
 
     underline: {
         height: 3,
         width: 120,
-        backgroundColor: "#14b8a6", // teal-500
+        backgroundColor: "#7c3aed", // emerald-500
         marginLeft: "auto",
         marginRight: "auto",
         marginBottom: 20,
@@ -47,17 +47,17 @@ const styles = StyleSheet.create({
 
     label: {
         fontSize: 12,
-        color: "#6b7280", // gray-500
+        color: "#71717a", // zinc-500
     },
 
     value: {
         fontSize: 14,
         fontWeight: "bold",
-        color: "#374151", // gray-800
+        color: "#3f3f46", // zinc-800
     },
 
     bodyWrapper: {
-        backgroundColor: "#f5f6f7", // gray-50
+        backgroundColor: "#f5f6f7", // zinc-50
         padding: 18,
         borderRadius: 10,
     },
@@ -65,8 +65,8 @@ const styles = StyleSheet.create({
     serviceTitle: {
         fontSize: 18,
         fontWeight: "bold",
-        color: "#0e766e",
-        borderLeft: "4px solid #0d9488",
+        color: "#4a10c9",
+        borderLeft: "4px solid #5b17f0",
         paddingLeft: 10,
         marginBottom: 10,
     },
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     subService: {
         fontSize: 16,
         fontWeight: "medium",
-        color: "#374151",
+        color: "#3f3f46",
         paddingLeft: 10,
         marginBottom: 20,
     },
@@ -82,8 +82,8 @@ const styles = StyleSheet.create({
     warrantyHeading: {
         fontSize: 15,
         fontWeight: "bold",
-        color: "#0d9488",
-        borderBottom: "1px solid #99d5d3",
+        color: "#5b17f0",
+        borderBottom: "1px solid #ddd0fc",
         paddingBottom: 6,
         marginBottom: 15,
     },
@@ -99,23 +99,23 @@ const styles = StyleSheet.create({
     warrantyLabel: {
         fontSize: 13,
         fontWeight: "medium",
-        color: "#374151",
+        color: "#3f3f46",
     },
 
     warrantyValue: {
         fontSize: 13,
         fontWeight: "bold",
-        color: "#111827",
+        color: "#18181b",
     },
 
     footer: {
         marginTop: 30,
         paddingTop: 12,
-        borderTop: "1px solid #e5e7eb",
+        borderTop: "1px solid #e4e4e7",
         flexDirection: "row",
         justifyContent: "space-between",
         fontSize: 11,
-        color: "#6b7280",
+        color: "#71717a",
     },
 
     signatureSpace: {
